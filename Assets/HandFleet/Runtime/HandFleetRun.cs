@@ -5,9 +5,10 @@ namespace HandFleet
 {
     public enum RunState { Calibration, Running, Paused, TrackingHold, Recovering, Results }
     public enum EnemyState { Arriving, Telegraph, Attacking, Recovering }
-    public struct FleetBullet { public bool Active, Hostile, Shard, NearMissed; public FleetShot Style; public float Age; public int Owner; public Vector3 Position,Previous,Velocity; public float Radius,Damage,Life; }
-    public struct FleetEnemy { public bool Active; public int ParentId,Id,Shots,Phase,Group; public EnemyFamily Family; public EnemyState State; public Vector3 Position,Previous,Home,Aim,Entry,PathAxis,Velocity; public float Health,MaxHealth,Timer,Age,PathAmplitude,PathSpeed,FiredAt,RollDegrees; public bool Beam; }
-    public struct FleetPickup { public bool Active; public Vector3 Position; public float Life,Energy; }
+    public struct FleetBullet { public bool Active, Hostile, Shard, NearMissed, Homing; public FleetShot Style; public float Age; public int Owner, Target; public Vector3 Position,Previous,Velocity; public float Radius,Damage,Life; }
+    public struct FleetEnemy { public bool Active; public int ParentId,Id,Shots,Phase,Group,Squad; public EnemyFamily Family; public EnemyVariant Variant; public EnemyState State; public Vector3 Position,Previous,Home,Aim,Entry,PathAxis,Velocity; public float Health,MaxHealth,Timer,Age,PathAmplitude,PathSpeed,FiredAt,RollDegrees; public bool Beam; }
+    public enum FleetBoost { None, Damage, Rate }
+    public struct FleetPickup { public bool Active, Repair; public FleetBoost Boost; public Vector3 Position; public float Life,Energy; public int Shards; }
 
     // All combat changes happen here, on one explicit clock. No coroutines or projectile physics.
     public sealed partial class HandFleetRun
@@ -22,7 +23,10 @@ namespace HandFleet
         public readonly FleetEnemy[] Enemies;
         public readonly FleetPickup[] Pickups;
         public RunState State { get; private set; }=RunState.Calibration;
+        // Classic and gesture rules: hull points, the flight ends at zero. Arcade: shield layers over a one-hit core,
+        // the flight ends on a hit with none left.
         public int Shields { get; private set; }=3;
+        public int ShieldCap=>ArcadeRules?Mathf.Max(0,Settings.MaxShields):3;
         public int Score { get; private set; }
         public int Hits { get; private set; }
         public int Multiplier { get; private set; }=1;
@@ -44,11 +48,11 @@ namespace HandFleet
         public int StageIndex { get; private set; }
         public FleetStage Stage=>Mission.Stages[Mathf.Clamp(StageIndex,0,Mission.Stages.Length-1)];
         public event Action<FleetCombatEvent> Feedback;
-        void Cue(FleetCue cue,Vector3? position=null,int source=0,float intensity=1,EnemyFamily? family=null)
-        { Feedback?.Invoke(new FleetCombatEvent(cue,position??Motor.Position,Motor.Rotation*Vector3.forward,source,intensity,family)); }
+        void Cue(FleetCue cue,Vector3? position=null,int source=0,float intensity=1,EnemyFamily? family=null,Vector3? direction=null)
+        { Feedback?.Invoke(new FleetCombatEvent(cue,position??Motor.Position,direction??Motor.Rotation*Vector3.forward,source,intensity,family)); }
         public int ActiveBullets { get { int n=0; foreach(var b in Bullets) if(b.Active)n++; return n; } }
         public int ActiveEnemies { get { int n=0; foreach(var e in Enemies) if(e.Active)n++; return n; } }
-        float nextFire,nextSpawn,stable; int sequence,enemyId; bool laserArmed,haveInput;
+        float nextFire,nextSpawn,stable,dropout; int sequence,enemyId; bool laserArmed,haveInput;
         FleetInput previousInput;
 
         public HandFleetRun(HandFleetSettings settings,HandFleetMission mission)
@@ -65,19 +69,19 @@ namespace HandFleet
             // Arcade launches from wherever the parked drone was grabbed and stays locked to that grip.
             if(!ArcadeRules) Motor.Position=GestureRules?Vector3.zero:Vector3.ClampMagnitude(input.Hand(Calibration.Dominant).Palm.position,Calibration.Reach);
             Motor.Previous=Motor.Position; Motor.Velocity=Vector3.zero; Motor.Rotation=Quaternion.identity;
-            if(ArcadeRules) Motor.Grip(input,Calibration.Dominant); else Motor.Rebase(input,Calibration,Fusion);
-            State=RunState.Running; Shields=ArcadeRules?1:3; Score=Hits=0; Multiplier=1; Clock=StageTime=0; if(ArcadeRules)ResetArcade(input.HeadPosition);
+            if(ArcadeRules) Motor.Grip(input,Calibration.Dominant,Settings.LaunchRest,Settings.GripForward); else Motor.Rebase(input,Calibration,Fusion);
+            State=RunState.Running; Shields=3; Carried=false; dropout=0; Score=Hits=0; Multiplier=1; Clock=StageTime=0; if(ArcadeRules)ResetArcade(input.HeadPosition);
             StageIndex=sequence=enemyId=0; nextFire=nextSpawn=0; LaserCharge=Settings.LaserKills; EncounterCursor=DeferredPatterns=0; LaserRemaining=0; Assisted=AssistEnabled; Won=false;
-            if(GestureRules)ResetGestures(); InvulnerableUntil=0; RecoveryChoiceRequired=false; laserArmed=false; haveInput=false; Cue(FleetCue.Start); return true;
+            if(GestureRules)ResetGestures(); InvulnerableUntil=ArcadeRules?Settings.LaunchSeconds:0; RecoveryChoiceRequired=false; laserArmed=false; haveInput=false; Cue(FleetCue.Start); return true;
         }
         // Returns the drone to its launch cradle at the arena origin so it can be grabbed again.
         public void ParkDrone()
-        { Motor.Release(); Motor.Position=Motor.Previous=Motor.Target=Motor.Velocity=Vector3.zero; Motor.Rotation=Quaternion.identity; Motion.Reset(); Fusion.Reset(); }
+        { Carried=false; Motor.Release(); Motor.Position=Motor.Previous=Motor.Target=Motor.Velocity=Vector3.zero; Motor.Rotation=Quaternion.identity; Motion.Reset(); Fusion.Reset(); }
         // Ends the current flight without a result and waits for the next grab.
         public void Abort() { if(GestureRules)SuspendGestures(); ClearCombat(); ParkDrone(); State=RunState.Calibration; }
         public void Pause() { if(State==RunState.Running || State==RunState.Recovering || State==RunState.TrackingHold) { State=RunState.Paused; ResetRecovery(); } }
         public void Resume() { if(State==RunState.Paused) { State=RunState.TrackingHold; HoldTime=0; } }
-        void ResetRecovery() { if(GestureRules)SuspendGestures(); stable=RecoveryTime=0; laserArmed=false; Motion.Reset(); Fusion.CancelPreview(); haveInput=false; }
+        void ResetRecovery() { if(GestureRules)SuspendGestures(); stable=RecoveryTime=dropout=0; laserArmed=false; Motion.Reset(); Fusion.CancelPreview(); haveInput=false; }
         public void HoldTracking()
         {
             if(State==RunState.Results || State==RunState.Calibration) return;
@@ -108,13 +112,17 @@ namespace HandFleet
             if(dt>1 || dt<0 || float.IsNaN(dt)) { HoldTracking(); return; }
             if(dt>.02f) { int steps=Mathf.CeilToInt(dt/.02f); for(int n=0;n<steps;n++) Tick(input,dt/steps); return; }
             if(State==RunState.Calibration || State==RunState.Results || State==RunState.Paused) return;
-            bool valid=input.Focused&&input.Hand(Calibration.Dominant).Valid&&(!Fusion.NeedsBoth||(input.Left.Valid&&input.Right.Valid));
+            // Docked, the ship sits on the pad: the flight does not need the flying hand until it leaves again.
+            bool valid=input.Focused&&(Docked||(input.Hand(Calibration.Dominant).Valid&&(!Fusion.NeedsBoth||(input.Left.Valid&&input.Right.Valid))));
             bool discontinuity=haveInput && (input.Timestamp-previousInput.Timestamp>.15 || input.Timestamp<previousInput.Timestamp ||
                 Vector3.Distance(input.Hand(Calibration.Dominant).Palm.position,previousInput.Hand(Calibration.Dominant).Palm.position)>Settings.DiscontinuityDistance ||
                 (Fusion.NeedsBoth&&Vector3.Distance(input.Hand(1-Calibration.Dominant).Palm.position,previousInput.Hand(1-Calibration.Dominant).Palm.position)>Settings.DiscontinuityDistance));
             previousInput=input; haveInput=true;
-            if(!valid || (discontinuity&&State==RunState.Running))
+            if(!valid || (discontinuity&&State==RunState.Running&&!Docked))
             {
+                // Arcade: a hand that drops out for a moment (turned over, covered, a low-confidence frame) does not stop
+                // the flight. The ship holds its last pose, untouchable, while everything else keeps moving.
+                if(ArcadeRules&&State==RunState.Running&&!valid&&input.Focused&&dropout+dt<=Settings.TrackingGrace) { Coast(dt); return; }
                 if(State!=RunState.TrackingHold) HoldTracking();
                 HoldTime+=dt; stable=RecoveryTime=0; return;
             }
@@ -132,17 +140,20 @@ namespace HandFleet
                 if(RecoveryTime<=0) { State=RunState.Running; Motion.Reset(); haveInput=false; laserArmed=false; if(ArcadeRules)InvulnerableUntil=Clock+Settings.ResumeGrace; Cue(FleetCue.Resume); }
                 return;
             }
+            // Back from a short dropout: snap onto the hand without sweeping through the gap.
+            if(dropout>0) { dropout=0; Motor.Rebase(input,Calibration,Fusion); Motion.Reset(); }
+            if(ArcadeRules) Motor.SetLift(LiftDepth());
             bool allowFusion=!GestureRules&&!ArcadeRules&&(Stage.AllowFusion || Stage.Kind==StageKind.FusionPractice);
             bool changed=Fusion.Step(input,Calibration,Settings,dt,allowFusion,AssistEnabled);
             if(changed) { Motor.Rebase(input,Calibration,Fusion); Motion.Reset(); Cue(FleetCue.Fusion); }
             if(Fusion.Assisted) Assisted=true;
             Clock+=dt; StageTime+=dt;
-            Motor.Step(input,Calibration,Fusion,Settings,dt);
+            if(Docked||DockReturning) Motor.Previous=Motor.Position; else Motor.Step(input,Calibration,Fusion,Settings,dt);
             Motion.Sample(Motor.Position,input.Timestamp,Settings.DiscontinuityDistance);
             var primary=input.Hand(Calibration.Dominant);
             if(!SpecialAllowed || !primary.Valid) laserArmed=false;
             else if(!primary.Pinching) laserArmed=true;
-            if(ArcadeRules) { StepArcade(dt); return; }
+            if(ArcadeRules) { StepAbilities(input,dt); StepDock(input,dt); StepArcade(dt); return; }
             if(!GestureRules && SpecialAllowed && ((primary.Pinching&&laserArmed)||input.LaserPressed)) { TryLaser(); laserArmed=false; }
             if(GestureRules)StepGestureCombat(input,dt);
             if(State==RunState.Results)return;
@@ -164,6 +175,12 @@ namespace HandFleet
             if(State==RunState.Running && StageTime>=Stage.Duration &&
                 (Stage.Completion==EncounterEnd.Timed || (EncounterCursor>=Stage.Spawns.Length&&ActiveEnemies==0))) NextStage();
         }
+        void Coast(float dt)
+        {
+            dropout+=dt; haveInput=false; Motor.Previous=Motor.Position; Motor.Velocity=Vector3.zero;
+            InvulnerableUntil=Mathf.Max(InvulnerableUntil,Clock+dt+Settings.ResumeGrace);
+            Clock+=dt; StageTime+=dt; StepArcade(dt);
+        }
         public void SkipFusionPractice() { if(State==RunState.Running && Stage.Kind==StageKind.FusionPractice) NextStage(); }
         void NextStage()
         {
@@ -174,12 +191,12 @@ namespace HandFleet
         }
         public void ClearCombat() { LaserRemaining=0; Array.Clear(Bullets,0,Bullets.Length); Array.Clear(Enemies,0,Enemies.Length); Array.Clear(Pickups,0,Pickups.Length); }
         HandFleetPattern Pattern(EnemyFamily f) { foreach(var p in Mission.Patterns) if(p&&p.Family==f) return p; return Mission.Patterns[0]; }
-        public bool Emit(bool hostile,int owner,Vector3 position,Vector3 velocity,float radius,float damage,bool shard=false,FleetShot style=FleetShot.Pulse)
+        public bool Emit(bool hostile,int owner,Vector3 position,Vector3 velocity,float radius,float damage,bool shard=false,FleetShot style=FleetShot.Pulse,bool homing=false,int target=-1)
         {
             // Reserve a quarter of the pool for player fire; patterns remain bounded.
             int begin=hostile?0:Bullets.Length*3/4, end=hostile?Bullets.Length*3/4:Bullets.Length;
             for(int i=begin;i<end;i++) if(!Bullets[i].Active)
-            { Bullets[i]=new FleetBullet{Active=true,Hostile=hostile,Style=hostile?(shard?FleetShot.Sliver:style):FleetShot.Bolt,Shard=shard,Owner=owner,Position=position,Previous=position,Velocity=velocity,Radius=radius,Damage=damage,Life=style==FleetShot.Tile?FleetOrdnance.TileDelay+FleetOrdnance.TileDuration:8}; return true; }
+            { Bullets[i]=new FleetBullet{Active=true,Hostile=hostile,Homing=homing,Target=target,Style=hostile?(shard?FleetShot.Sliver:style):homing?FleetShot.Dart:FleetShot.Bolt,Shard=shard,Owner=owner,Position=position,Previous=position,Velocity=velocity,Radius=radius,Damage=damage,Life=style==FleetShot.Tile?FleetOrdnance.TileDelay+FleetOrdnance.TileDuration:homing?3:8}; return true; }
             return false;
         }
         void FirePlayer()
@@ -213,11 +230,11 @@ namespace HandFleet
         {
             for(int i=0;i<Enemies.Length;i++)if(!Enemies[i].Active)
             {
-                float health=spawn.Family==EnemyFamily.Gatekeeper?Settings.BossHealth:Pattern(spawn.Family).Health;
+                float health=spawn.Family==EnemyFamily.Gatekeeper?(ArcadeRules?CoreHealth:Settings.BossHealth):IsBossPart(spawn.Family)?PartHealth(spawn.Family):Pattern(spawn.Family).Health;
                 var home=spawn.Position;var entry=spawn.Position+spawn.EntryOffset;
                 // Arcade: the entry swoop starts and ends inside the play window, so (the window being convex) it never leaves it.
                 if(ArcadeRules){float r=EnemyRadius(new FleetEnemy{Family=spawn.Family});home=KeepInView(home,r);entry=KeepInView(entry,r);}
-                Enemies[i]=new FleetEnemy{Active=true,Id=++enemyId,Family=spawn.Family,State=EnemyState.Arriving,
+                Enemies[i]=new FleetEnemy{Active=true,Id=++enemyId,Family=spawn.Family,Variant=spawn.Variant,State=EnemyState.Arriving,
                     Home=home,Entry=entry,Position=entry,Previous=entry,
                     Health=health,MaxHealth=health,Timer=1,Group=spawn.Group,PathAxis=spawn.PathAxis.normalized,PathAmplitude=spawn.PathAmplitude,PathSpeed=spawn.PathSpeed};return;
             }
@@ -264,7 +281,7 @@ namespace HandFleet
                             {
                                 e.Shots++;e.FiredAt=Clock;
                                 if(e.Family==EnemyFamily.Tumbler)e.RollDegrees+=90;
-                                int burst=e.Family==EnemyFamily.Tumbler || e.Family==EnemyFamily.Needle || (e.Family==EnemyFamily.Gatekeeper&&e.Phase==0)?3:1;
+                                int burst=e.Family==EnemyFamily.Gatekeeper&&e.Phase==0?3+CoreBurstBonus:e.Family==EnemyFamily.Tumbler || e.Family==EnemyFamily.Needle?3:1;
                                 if(e.Shots>=burst){e.State=EnemyState.Recovering;e.Timer=p.Recovery*(e.Family==EnemyFamily.Gatekeeper?1-e.Phase*.2f:1);attacking--;}
                                 else e.Timer=e.Family==EnemyFamily.Tumbler?.32f:.22f;
                             }
@@ -296,7 +313,10 @@ namespace HandFleet
             bool fan=e.Family==EnemyFamily.Gatekeeper&&e.Phase==2;
             int count=ring?7:fan?5:1;
             if(FreeSlots(true)<count)return false;
-            float speed=Stage.Kind==StageKind.Practice?p.Speed*.5f:p.Speed;
+            float speed=(Stage.Kind==StageKind.Practice?p.Speed*.5f:p.Speed)*ShotSpeed(e.Variant);
+            // Single aimed shots follow the variant (lead-aimed or homing); rings and fans keep their safe geometry.
+            bool single=!ring&&!fan;
+            if(single&&e.Variant==EnemyVariant.Lead) e.Aim=LeadPoint(e.Position,speed);
             var forward=(e.Aim-e.Position).normalized;
             var right=Vector3.Cross(Mathf.Abs(Vector3.Dot(forward,Vector3.up))>.95f?Vector3.right:Vector3.up,forward).normalized;
             var up=Vector3.Cross(forward,right).normalized;
@@ -307,7 +327,7 @@ namespace HandFleet
                 var target=e.Aim;
                 if(fan)target=plane+right*((i-2+.5f)*p.SafeFanSpacing(Settings));
                 if(ring){float a=(i+1)*Mathf.PI/4;target=plane+(right*Mathf.Cos(a)+up*Mathf.Sin(a))*Mathf.Max(p.RingRadius,p.MinimumGap(Settings)/(.765f));}
-                Emit(true,e.Id,e.Position,(target-e.Position).normalized*speed,p.Radius,1,fan,FleetOrdnance.Style(e));
+                Emit(true,e.Id,e.Position,(target-e.Position).normalized*speed,p.Radius*ShotSize(e.Variant),1,fan,ShotStyle(e.Variant,FleetOrdnance.Style(e)),single&&e.Variant==EnemyVariant.Homing);
             }
             Cue(FleetCue.EnemyShot,e.Position,e.Id,family:e.Family);return true;
         }
@@ -325,13 +345,14 @@ namespace HandFleet
             float damage=Settings.BoltDamage/Settings.FireInterval*Settings.LaserDpsMultiplier*active;
             for(int i=0;i<Enemies.Length;i++)if(Enemies[i].Active && FleetSegments.DistanceSquared(Motor.Position,end,Enemies[i].Previous,Enemies[i].Position)<=Mathf.Pow(Settings.LaserRadius+EnemyRadius(Enemies[i]),2))DamageEnemy(i,damage,true);
         }
-        public static float EnemyRadius(FleetEnemy e)=>e.Family switch { EnemyFamily.Sentry=>.06f,EnemyFamily.Grenadier=>.09f,EnemyFamily.Sniper=>.06f,EnemyFamily.Frigate=>.09f,EnemyFamily.Battleship=>.13f,EnemyFamily.Carrier=>.18f,EnemyFamily.Follower=>.04f,EnemyFamily.Gatekeeper=>.24f,_=>.09f };
+        public static float EnemyRadius(FleetEnemy e)=>e.Family switch { EnemyFamily.Sentry=>.06f,EnemyFamily.Grenadier=>.09f,EnemyFamily.Sniper=>.06f,EnemyFamily.Frigate=>.09f,EnemyFamily.Battleship=>.13f,EnemyFamily.Carrier=>.18f,EnemyFamily.Follower=>.04f,EnemyFamily.Gatekeeper=>.24f,EnemyFamily.BossPod=>.1f,EnemyFamily.BossNode=>.05f,EnemyFamily.BossTurret=>.07f,EnemyFamily.BossPetal=>.1f,_=>.09f };
         void StepBullets(float dt)
         {
             for(int i=0;i<Bullets.Length;i++)
             {
                 var b=Bullets[i]; if(!b.Active) continue;
                 float previousAge=b.Age;
+                if(b.Homing) { if(b.Hostile) SteerHostile(ref b,dt); else SteerMissile(ref b,dt); }
                 b.Age+=dt; b.Previous=b.Position; b.Position+=b.Velocity*dt; b.Life-=dt;
                 if(b.Life<=0 || b.Position.sqrMagnitude>Settings.ArenaRadius*Settings.ArenaRadius) b.Active=false;
                 if(b.Active && b.Hostile && b.Style==FleetShot.Tile && previousAge<FleetOrdnance.TileDelay && b.Age>=FleetOrdnance.TileDelay)
@@ -339,7 +360,7 @@ namespace HandFleet
                 if(GestureRules&&b.Active&&b.Hostile&&Absorb(b))b.Active=false;
                 if(b.Active&&b.Hostile&&FleetOrdnance.Touches(b,Motor.Previous,Motor.Position,Settings.CoreRadius))
                 {
-                    b.Active=false; Hit();
+                    b.Active=false; Hit(b.Position,b.Velocity);
                     if(State==RunState.Results) return; // Hit clears every pool; do not write stale entries back.
                 }
                 else if(b.Active&&!b.Hostile)
@@ -348,33 +369,51 @@ namespace HandFleet
                     { DamageEnemy(j,b.Damage,false); b.Active=false; break; }
                 }
                 if(b.Active&&b.Hostile&&!b.NearMissed&&FleetOrdnance.Touches(b,Motor.Previous,Motor.Position,Settings.CoreRadius+.06f))
-                {b.NearMissed=true;Cue(FleetCue.NearMiss,b.Position,b.Owner,.3f);}
+                {b.NearMissed=true;Cue(FleetCue.NearMiss,b.Position,b.Owner,.3f);if(ArcadeRules)Graze();}
                 Bullets[i]=b;
             }
         }
-        public void Hit()
+        public void Hit() => Hit(null,null);
+        // at/travel: where the shot touched and which way it was moving, so the shield can break on the struck side.
+        // ShieldBreak and Hit carry them as Position and Direction; without them the cue keeps the ship's position and nose.
+        public void Hit(Vector3? at,Vector3? travel)
         {
-            if(State!=RunState.Running || Clock<InvulnerableUntil || Stage.Kind==StageKind.Practice || Stage.Kind==StageKind.FusionPractice) return;
-            Shields--; Hits++; Multiplier=1; InvulnerableUntil=Clock+Settings.Invulnerability; Cue(FleetCue.Hit);
-            if(Shields<=0) { State=RunState.Results; if(!Endless) Won=false; ClearCombat(); Cue(FleetCue.Defeat); } // Dying in endless mode still counts the boss as beaten.
+            if(State!=RunState.Running || Clock<InvulnerableUntil || Docked || Stage.Kind==StageKind.Practice || Stage.Kind==StageKind.FusionPractice) return;
+            Hits++; Multiplier=1; Combo=0; InvulnerableUntil=Clock+Settings.Invulnerability;
+            Vector3? heading=travel.HasValue&&travel.Value.sqrMagnitude>1e-8f?travel.Value.normalized:(Vector3?)null;
+            // Arcade: a shield layer takes the hit; with none left the core is hit and the flight ends.
+            if(ArcadeRules) { if(Shields>0) { Shields--; Cue(FleetCue.ShieldBreak,at,direction:heading); return; } Cue(FleetCue.Hit,at,direction:heading); Die(); return; }
+            Shields--; Cue(FleetCue.Hit);
+            if(Shields<=0) Die();
         }
-        public void DamageEnemy(int index,float amount,bool specialWeapon)
+        // Dying in endless mode still counts the boss as beaten.
+        void Die() { State=RunState.Results; if(!Endless) Won=false; ClearCombat(); Cue(FleetCue.Defeat); }
+        public void DamageEnemy(int index,float amount,bool specialWeapon,bool quiet=false)
         {
             if(State!=RunState.Running || !Enemies[index].Active) return;
-            var e=Enemies[index]; e.Health-=amount;
+            var e=Enemies[index];
+            if(ArcadeRules&&e.Family==EnemyFamily.Gatekeeper&&BossShielded&&e.Id==bossId) { if(!quiet&&Clock>=deflectCueAt){deflectCueAt=Clock+.15f;Cue(FleetCue.Deflect,e.Position,e.Id,.3f);} return; }
+            e.Health-=amount;
             if(e.Family==EnemyFamily.Gatekeeper&&e.Health>0)
             {
                 int phase=e.Health/e.MaxHealth<=.3f?2:e.Health/e.MaxHealth<=.65f?1:0;
-                if(phase>e.Phase){e.Phase=phase;e.State=EnemyState.Recovering;e.Timer=1.5f;e.Beam=false;RetireAttacks(e.Id);Cue(FleetCue.BossPhase,e.Position,e.Id,phase+1);}
+                // Arcade codes 4 and 5 (1-3 are the warship's stages); the older modes keep 2 and 3.
+                if(phase>e.Phase){e.Phase=phase;e.State=EnemyState.Recovering;e.Timer=1.5f;e.Beam=false;RetireAttacks(e.Id);Cue(FleetCue.BossPhase,e.Position,e.Id,ArcadeRules?phase+3:phase+1);if(ArcadeRules)Cue(FleetCue.PartDamaged,e.Position,e.Id,phase,e.Family);}
+            }
+            else if(ArcadeRules&&IsBossPart(e.Family)&&e.Health>0)
+            {
+                int stage=e.Health/e.MaxHealth<=.33f?2:e.Health/e.MaxHealth<=.66f?1:0;
+                if(stage>e.Phase) PartDamaged(ref e,stage);
             }
             Enemies[index]=e;
-            if(e.Health>0) { Cue(FleetCue.EnemyHit,e.Position,e.Id,.5f); return; }
+            if(e.Health>0) { if(!quiet)Cue(FleetCue.EnemyHit,e.Position,e.Id,.5f); return; }
             Enemies[index].Active=false;
             for(int i=0;i<Bullets.Length;i++) if(!GestureRules&&!ArcadeRules&&Bullets[i].Hostile&&Bullets[i].Owner==e.Id) Bullets[i].Active=false;
             if(Stage.Kind==StageKind.Combat)
             {
-                Score+=Pattern(e.Family).KillPoints*Multiplier;
-                if(ArcadeRules) { Cue(FleetCue.Kill,e.Position,e.Id,e.Family==EnemyFamily.Gatekeeper?3:1); ArcadeKill(e); return; }
+                if(ArcadeRules) ComboKill();
+                int points=(IsBossPart(e.Family)?PartPoints(e.Family):Pattern(e.Family).KillPoints)*Multiplier; Score+=points;
+                if(ArcadeRules) { Cue(FleetCue.Kill,e.Position,e.Id,e.Family==EnemyFamily.Gatekeeper?3:1); Cue(FleetCue.Points,e.Position,points,Multiplier); KillExtras(e); ArcadeKill(e); return; }
                 if(GestureRules) {if(!specialWeapon)DropEnergy(e.Position);}
                 else if(!specialWeapon){bool ready=LaserReady;LaserCharge=Mathf.Min(Settings.LaserKills,LaserCharge+1);if(!ready&&LaserReady)Cue(FleetCue.LaserReady);}
                 if(!GestureRules&&e.Id%2==0) for(int i=0;i<Pickups.Length;i++) if(!Pickups[i].Active)
@@ -388,9 +427,21 @@ namespace HandFleet
         {
             for(int i=0;i<Pickups.Length;i++) if(Pickups[i].Active)
             {
-                var p=Pickups[i]; var old=p.Position; p.Position=Vector3.MoveTowards(p.Position,Motor.Position,dt*.32f); p.Life-=dt;
+                var p=Pickups[i]; var old=p.Position;
+                // Arcade shards drift to the ship; inside the magnet upgrade's range they fly to it.
+                float speed=ArcadeRules&&(Motor.Position-p.Position).sqrMagnitude<=pullRange*pullRange?FleetHangar.PullSpeed:.32f;
+                p.Position=Vector3.MoveTowards(p.Position,Motor.Position,dt*speed); p.Life-=dt;
                 if(FleetCollision.Sweep(old,p.Position,.04f,Motor.Previous,Motor.Position,Settings.CoreRadius))
-                { if(ArcadeRules)UpgradeGuns();else if(GestureRules)Energy=Mathf.Min(100,Energy+p.Energy);else Multiplier=Mathf.Min(5,Multiplier+1); p.Active=false; Cue(FleetCue.Pickup); }
+                {
+                    p.Active=false;
+                    if(ArcadeRules&&p.Repair) Repair();
+                    else if(ArcadeRules&&p.Boost!=FleetBoost.None) Boost(p.Boost);
+                    else
+                    {
+                        if(ArcadeRules)ShardsCollected+=Mathf.Max(1,p.Shards);else if(GestureRules)Energy=Mathf.Min(100,Energy+p.Energy);else Multiplier=Mathf.Min(5,Multiplier+1);
+                        Cue(FleetCue.Pickup,source:ArcadeRules?Mathf.Max(1,p.Shards):0);
+                    }
+                }
                 if(p.Life<=0) p.Active=false; Pickups[i]=p;
             }
         }

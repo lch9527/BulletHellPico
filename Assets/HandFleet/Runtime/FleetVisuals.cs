@@ -19,6 +19,11 @@ namespace HandFleet
             line.startWidth=line.endWidth=width; line.positionCount=count;line.loop=loop;line.numCapVertices=2;
             line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;return line;
         }
+        public static TextMesh Text(Transform parent,string name,float size,int font,TextAnchor anchor,Color color)
+        {
+            var t=Root(parent,name); var mesh=t.gameObject.AddComponent<TextMesh>(); mesh.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.GetComponent<Renderer>().sharedMaterial=mesh.font.material; mesh.fontSize=font; mesh.characterSize=size; mesh.anchor=anchor; mesh.color=color; return mesh;
+        }
         public static void Ring(LineRenderer line,float radius)
         { for(int i=0;i<line.positionCount;i++){float a=i*Mathf.PI*2/line.positionCount;line.SetPosition(i,new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*radius);} }
     }
@@ -26,7 +31,7 @@ namespace HandFleet
     {
         public Material Ivory,Graphite,Cyan,Amber,Lime,Pink,Trail;
         TrailRenderer[] trails=System.Array.Empty<TrailRenderer>(); bool trailing;
-        LineRenderer aimLine,aimGlow; Transform aimDot; Renderer aimDotRenderer; MaterialPropertyBlock aimBlock; Material aimMaterial; Texture2D aimTexture;
+        LineRenderer aimLine,aimGlow,beamCore,beamGlow; Transform aimDot; Renderer aimDotRenderer; MaterialPropertyBlock aimBlock; Material aimMaterial; Texture2D aimTexture;
         Transform lockBox; LineRenderer[] lockCorners; int lockedId=-1; float lockedAt;
         LineRenderer warpOuter,warpInner; static readonly Color WarpViolet=new Color(.78f,.38f,1f);
         static readonly Color LaserRed=new Color(1f,.08f,.05f), LaserHot=new Color(1f,.55f,.5f);
@@ -36,10 +41,15 @@ namespace HandFleet
         FleetProjectileViews projectiles; FleetEnemyViews fleet;
         Transform ship,bank,core,secondHull,target;
         Transform[,] fingers=new Transform[2,5]; Transform[] engines=new Transform[2];
-        Transform[] pickupViews;
+        Transform[] pickupViews; LineRenderer[] pickupLines; int[] pickupKinds;
+        // Arcade: every power-up shows what it is as a symbol (no words): a ring facing the player with a shield crest and plus
+        // (shield layer), a starburst (damage) or two chevrons (fire rate). Shards stay spinning lime diamonds, larger when worth more.
+        PickupIcon[] pickupIcons;
         Renderer coreRenderer;
         LineRenderer tether,join;
         Quaternion cosmetic=Quaternion.identity;
+        // Arcade effects in the soap-bubble language: shield films, flash veil, wreck, and the red arrival warning.
+        KestrelVfx shipVfx; ArrivalWarning arrival; WeaponVfx weapons; DriftField drift; PalmCaustic caustic; Transform hullModel; HandFleetRun owner; bool reducedFlashes;
         public void Build(HandFleetRun run)
         {
             ship=FleetGeometry.Root(transform,"Authoritative ship core");
@@ -49,21 +59,34 @@ namespace HandFleet
             BuildHull(0);secondHull=BuildHull(1);secondHull.gameObject.SetActive(false);
             BuildTrails();
             if(run.ArcadeRules) BuildAim();
+            if(run.ArcadeRules&&KestrelVfx.ShadersReady)
+            {
+                shipVfx=new KestrelVfx(transform,bank,hullModel,coreRenderer,Art);
+                arrival=new ArrivalWarning(transform,Art);
+                owner=run; run.Feedback+=OnFeedback;
+            }
             target=FleetGeometry.Shape(transform,"Command target",PrimitiveType.Sphere,Vector3.zero,Vector3.one*.008f,Cyan);
             tether=FleetGeometry.Line(transform,"Bounded follower tether",Cyan,.003f,2);
             join=FleetGeometry.Line(ship,"Fusion progress arc",Cyan,.003f,32);
-            projectiles=new FleetProjectileViews(transform,run.Bullets.Length,Pink,Amber,Cyan,Ivory);
-            fleet=new FleetEnemyViews(transform,run,Art,Amber,Trail?Trail:Pink);
-            pickupViews=new Transform[run.Pickups.Length];
+            if(run.ArcadeRules&&KestrelVfx.ShadersReady&&WeaponVfx.ShadersReady) weapons=new WeaponVfx(transform,Art,Pink,Amber,Graphite,run);
+            if(run.ArcadeRules&&Art&&Art.Debris!=null&&Art.Debris.Length>0) drift=new DriftField(transform,Art,Graphite);
+            if(run.ArcadeRules&&KestrelVfx.ShadersReady) caustic=new PalmCaustic(transform);
+            projectiles=new FleetProjectileViews(transform,run.Bullets.Length,Pink,Amber,Cyan,Ivory,weapons?.Look);
+            // Badges by EnemyVariant: none, fast (ivory), slow (lime), homing (amber), lead (pink).
+            fleet=new FleetEnemyViews(transform,run,Art,Amber,Trail?Trail:Pink,new[]{null,Ivory,Lime,Amber,Pink},weapons!=null&&KillVfx.Ready?new KillVfx(transform,Art):null);
+            pickupViews=new Transform[run.Pickups.Length];pickupLines=new LineRenderer[pickupViews.Length];pickupKinds=new int[pickupViews.Length];
             for(int i=0;i<pickupViews.Length;i++)
-            {var line=FleetGeometry.Line(transform,"Hollow multiplier diamond",Lime,.006f,4,true);FleetGeometry.Ring(line,.035f);pickupViews[i]=line.transform;pickupViews[i].gameObject.SetActive(false);}
+            {var line=FleetGeometry.Line(transform,"Hollow multiplier diamond",Lime,.006f,4,true);FleetGeometry.Ring(line,.035f);pickupLines[i]=line;pickupViews[i]=line.transform;pickupViews[i].gameObject.SetActive(false);}
+            if(!run.ArcadeRules) return;
+            pickupIcons=new PickupIcon[pickupViews.Length];
+            for(int i=0;i<pickupIcons.Length;i++){pickupIcons[i]=new PickupIcon(transform,"Pickup symbol",.0036f,Lime);pickupIcons[i].Root.gameObject.SetActive(false);}
         }
         Transform BuildHull(int index)
         {
             if(Art&&Art.Kestrel)
             {
-                var model=Instantiate(Art.Kestrel,bank,false).transform;model.name=index==0?"Kestrel":"Atlas mirrored hull";
-                model.localPosition=new Vector3(index==0?.035f:-.035f,0,0);model.localScale=new Vector3(index==0?1:-1,1,1);
+                var model=Instantiate(Art.Kestrel,bank,false).transform;model.name=index==0?"Kestrel":"Atlas mirrored hull";if(index==0)hullModel=model;
+                var offset=Art.KestrelOffset;model.localPosition=new Vector3(index==0?offset.x:-offset.x,offset.y,offset.z);model.localScale=new Vector3(index==0?1:-1,1,1);
                 for(int i=0;i<5;i++)fingers[index,i]=model.Find("F"+i);engines[index]=model.Find("Engine");Remap(model);return model;
             }
             var hull=FleetGeometry.Root(bank,index==0?"Kestrel ivory hull":"Atlas mirrored hull");float side=index==0?1:-1;
@@ -115,6 +138,9 @@ namespace HandFleet
             if(aimMaterial.HasProperty("_BaseColor"))aimMaterial.SetColor("_BaseColor",Color.white);
             aimGlow=Beam("Laser aim glow",.012f);
             aimLine=Beam("Laser aim core",.0035f);
+            // Laser primary: a wide cyan beam (soft glow as wide as the damage band, hot white core) along the nose.
+            beamGlow=Beam("Laser cannon glow",.1f);
+            beamCore=Beam("Laser cannon core",.02f);
             aimDot=FleetGeometry.Shape(transform,"Laser aim dot",PrimitiveType.Sphere,Vector3.zero,Vector3.one*.012f,source);
             aimDotRenderer=aimDot.GetComponent<Renderer>();aimBlock=new MaterialPropertyBlock();
             aimDot.gameObject.SetActive(false);
@@ -136,7 +162,7 @@ namespace HandFleet
         void PresentWarp(HandFleetRun run,bool flying,Vector3 head)
         {
             if(!warpOuter) return;
-            bool show=flying&&run.WarpPending;
+            bool show=flying&&run.WarpPending&&!(arrival!=null&&arrival.Ready);
             if(warpOuter.gameObject.activeSelf!=show)warpOuter.gameObject.SetActive(show);
             if(!show) return;
             float k=run.WarpProgress,ease=k*k*(3-2*k);var view=run.WarpPoint-head;float distance=view.magnitude;
@@ -178,6 +204,9 @@ namespace HandFleet
         void PresentAim(HandFleetRun run,bool flying,Vector3 head)
         {
             if(!aimLine) return;
+            PresentBeam(run,flying);
+            // The laser cannon replaces the red sight while it burns.
+            if(run.BeamOn)flying=false;
             aimLine.gameObject.SetActive(flying);aimGlow.gameObject.SetActive(flying);
             if(!flying) { aimDot.gameObject.SetActive(false); PresentLockBox(run,-1,head); return; }
             // Same range the guns use, so the box appears exactly when they would fire.
@@ -194,22 +223,45 @@ namespace HandFleet
             aimDot.gameObject.SetActive(locked);
             if(locked){aimDot.localPosition=end;aimDot.localScale=Vector3.one*.012f*pulse;aimBlock.SetColor("_BaseColor",Alpha(LaserHot,1));aimDotRenderer.SetPropertyBlock(aimBlock);}
         }
+        void PresentBeam(HandFleetRun run,bool flying)
+        {
+            // WeaponVfx draws the laser as a glass sleeve when it is running.
+            bool on=flying&&run.BeamOn&&weapons==null;
+            if(beamGlow.gameObject.activeSelf!=on){beamGlow.gameObject.SetActive(on);beamCore.gameObject.SetActive(on);}
+            if(!on) return;
+            var forward=run.Motor.Rotation*Vector3.forward;var start=run.Motor.Position+forward*HandFleetRun.GunMuzzle;var end=start+forward*Settings.ArenaRadius;
+            float flicker=.85f+.15f*Mathf.Sin(Time.unscaledTime*47);
+            beamGlow.SetPosition(0,start);beamGlow.SetPosition(1,end);beamCore.SetPosition(0,start);beamCore.SetPosition(1,end);
+            beamGlow.widthMultiplier=run.BeamRadius*2.2f/.1f;beamCore.widthMultiplier=Mathf.Max(.006f,run.BeamRadius*.35f)/.02f*flicker;
+            var cyan=Cyan?Cyan.color:new Color(.34f,.9f,.95f);
+            beamGlow.startColor=beamGlow.endColor=Alpha(cyan,.55f*flicker);
+            beamCore.startColor=beamCore.endColor=Alpha(Color.Lerp(cyan,Color.white,.75f),1);
+        }
         static Color Alpha(Color c,float a)=>new Color(c.r,c.g,c.b,a);
         void Remap(Transform model)
         {
             foreach(var r in model.GetComponentsInChildren<Renderer>())
             {var m=r.sharedMaterial;if(!m)continue;if(m.name=="Cyan")r.sharedMaterial=Cyan;else if(m.name=="Amber")r.sharedMaterial=Amber;else if(m.name=="Lime")r.sharedMaterial=Lime;}
         }
-        void OnDestroy(){fleet?.Dispose();projectiles?.Dispose();if(aimMaterial)Destroy(aimMaterial);if(aimTexture)Destroy(aimTexture);}
+        void OnFeedback(FleetCombatEvent cue){shipVfx?.OnCue(cue,owner,reducedFlashes);arrival?.OnCue(cue,owner,reducedFlashes);}
+        void OnDestroy()
+        {
+            if(owner!=null)owner.Feedback-=OnFeedback;
+            shipVfx?.Dispose();arrival?.Dispose();weapons?.Dispose();drift?.Dispose();caustic?.Dispose();
+            fleet?.Dispose();projectiles?.Dispose();if(aimMaterial)Destroy(aimMaterial);if(aimTexture)Destroy(aimTexture);
+        }
         public void Present(HandFleetRun run,FleetInput input,float dt,bool reduced)
         {
             // A parked drone hovers gently in its cradle to invite the launch grab.
-            bool parked=run.State==RunState.Calibration;
+            bool parked=run.State==RunState.Calibration&&!run.Carried;
             ship.localPosition=run.Motor.Position+(parked?Vector3.up*Mathf.Sin(Time.unscaledTime*2.2f)*.01f:Vector3.zero);ship.localRotation=run.Motor.Rotation;
             bank.localScale=new Vector3(run.Calibration.Dominant==0?-1:1,1,1);
             var a=Quaternion.Inverse(run.Motor.Rotation)*run.Motion.Acceleration;
             var desired=Quaternion.Euler(Mathf.Clamp(-a.z*.6f,-Settings.MaxPitch,Settings.MaxPitch),0,Mathf.Clamp(-a.x*1.5f,-Settings.MaxBank,Settings.MaxBank));
-            cosmetic=Quaternion.Slerp(cosmetic,desired,1-Mathf.Exp(-dt*12));bank.localRotation=cosmetic;
+            cosmetic=Quaternion.Slerp(cosmetic,desired,1-Mathf.Exp(-dt*12));
+            // Barrel roll (arcade ability): one full turn about the nose, fast in and eased out.
+            float rollAge=run.Clock-run.RollAt, roll=rollAge>=0&&rollAge<.45f?360*(1-Mathf.Pow(1-rollAge/.45f,3))*run.RollSign:0;
+            bank.localRotation=cosmetic*Quaternion.AngleAxis(roll,Vector3.forward);
             secondHull.gameObject.SetActive(run.Fusion.Blend>0);
             secondHull.localPosition=new Vector3(-.035f-(1-run.Fusion.Blend)*.06f,0,0);
             secondHull.localScale=new Vector3(Art?-1:1,1,1)*Mathf.Max(.001f,run.Fusion.Blend);
@@ -228,6 +280,9 @@ namespace HandFleet
             bool flying=run.State==RunState.Running||run.State==RunState.Recovering;
             if(flying!=trailing){trailing=flying;foreach(var t in trails){t.emitting=flying;if(!flying)t.Clear();}}
             PresentAim(run,flying,input.HeadPosition);PresentWarp(run,flying,input.HeadPosition);
+            reducedFlashes=reduced;shipVfx?.Present(run,reduced,flying);arrival?.Present(run,input.HeadPosition,flying,reduced);weapons?.Present(run,input.HeadPosition,flying,reduced);
+            drift?.Present(Time.deltaTime);
+            caustic?.Present(run,input.Hand(run.Calibration.Dominant),Art?Art.SunDirection:new Vector3(-.7f,.53f,.49f),flying,Settings.HideHandsInFlight,reduced);
             core.localScale=Vector3.one*Settings.CoreRadius*2; // Never pulse the apparent damage radius.
             coreRenderer.sharedMaterial=run.Clock<run.InvulnerableUntil?Ivory:Cyan;
             target.localPosition=run.Motor.Target;target.gameObject.SetActive(run.Fusion.Heavy);
@@ -235,11 +290,34 @@ namespace HandFleet
             join.gameObject.SetActive(run.Fusion.State==FusionState.Preview);
             for(int i=0;i<join.positionCount;i++){float angle=i/(float)(join.positionCount-1)*run.Fusion.Progress*Mathf.PI*2;join.SetPosition(i,new Vector3(Mathf.Cos(angle),Mathf.Sin(angle),-.03f)*.12f);}
             projectiles.Present(run.Bullets);
-            fleet.Present(dt,reduced);
+            fleet.Present(dt,reduced,input.HeadPosition);
             for(int i=0;i<pickupViews.Length;i++)
             {
                 var p=run.Pickups[i];var v=pickupViews[i];if(v.gameObject.activeSelf!=p.Active)v.gameObject.SetActive(p.Active);if(!p.Active)continue;
                 v.localPosition=p.Position;v.localRotation=Quaternion.Euler(0,run.Clock*35,0);
+            }
+            if(pickupIcons==null) return;
+            for(int i=0;i<pickupIcons.Length;i++)
+            {
+                var p=run.Pickups[i];var icon=pickupIcons[i];
+                int kind=p.Active?(p.Repair?PickupIcon.Shield:p.Boost==FleetBoost.Damage?PickupIcon.Damage:p.Boost==FleetBoost.Rate?PickupIcon.Rate:PickupIcon.None):PickupIcon.None;
+                bool symbol=kind!=PickupIcon.None;
+                if(icon.Root.gameObject.activeSelf!=symbol)icon.Root.gameObject.SetActive(symbol);
+                if(!p.Active)continue;
+                var material=kind switch{PickupIcon.Shield=>Cyan,PickupIcon.Damage=>Pink,PickupIcon.Rate=>Amber,_=>Lime};
+                if(pickupKinds[i]!=kind)
+                {
+                    // Power-ups: a round frame around their symbol. Shards: the lime diamond.
+                    pickupKinds[i]=kind;var line=pickupLines[i];line.sharedMaterial=material;
+                    line.positionCount=symbol?28:4;FleetGeometry.Ring(line,symbol?.032f:.035f);
+                }
+                if(symbol)
+                {
+                    // Frame and symbol face the player and hold still, so the symbol always reads.
+                    icon.Set(kind,material,.05f);icon.Face(p.Position,input.HeadPosition);
+                    pickupViews[i].localRotation=icon.Root.localRotation;pickupViews[i].localScale=Vector3.one;
+                }
+                else pickupViews[i].localScale=Vector3.one*(p.Shards>1?1.5f:1);
             }
         }
     }

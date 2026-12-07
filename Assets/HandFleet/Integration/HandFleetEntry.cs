@@ -45,16 +45,22 @@ namespace HandFleet.Integration
         float volume=.35f,uiAt,bindAt,inputAt,calibrationTimer=-1;
         bool contactCapture,waitRelease=true;
         string message="Reach out and grab the drone with either hand to launch.";
-        // Grab-to-launch: either hand closes (pinch or fist) on the parked drone and the flight starts at once.
-        const float GrabRadius=.14f,GrabReach=.05f,FistCurl=.55f,ParkDelay=1.5f;
+        // Grab-to-launch: either hand closes (pinch or fist) on the parked drone. Classic and gesture flights start at
+        // once. Arcade: the ship stays in the closed hand (carrier) until that hand turns palm up and opens, then it
+        // takes off from the palm. A carrier lost for CarryLoss seconds puts the ship back on its cradle.
+        const float GrabRadius=.14f,GrabReach=.05f,FistCurl=.55f,ParkDelay=1.5f,CarryLoss=1f;
         readonly bool[] grabArmed=new bool[2];
+        int carrier=-1; float launchHold,carryLost;
         float resultsAt=-1; bool parked=true;
         public bool AwaitingGrab=>Run!=null&&parked&&calibrationTimer<0&&(Run.State==RunState.Calibration||Run.State==RunState.Results);
         int best,bestAssisted,lastRank;
         ArcadeLeaderboard scores=new(); ArcadePresentation arcade; FleetHandHider hands;
         string TableKey=>ScoreKey+".Table";
         // One sentence per line; the console still wraps anything wider than the panel.
-        const string ArcadeBrief="Point your ship at an enemy: it locks on and fires.\nDodge with your hand: one hit ends the run.\nFly through green rings to upgrade your guns.";
+        const string ArcadeBrief="Grab the ship, turn your palm up and open it to launch.\nAim with your hand. Rings around the ship are shields.\nGreen shards from wrecks buy weapons in the hangar.";
+        // Arcade progression: shards are banked as they are collected and spent in the hangar between flights.
+        FleetHangar hangar=new(); int banked;
+        string HangarKey=>"HandFleet."+Mission.ScoreVersion+".Hangar";
 
         IEnumerator Start()
         {
@@ -71,6 +77,7 @@ namespace HandFleet.Integration
             }
             presentation=new FleetVRPresentation(Player.gameObject);
             Arena=FleetGeometry.Root(transform,"HandFleet play area");PlaceArena();
+            presentation.UseSky(StationSky(),Player.ViewCamera);
             // Copy only colors that preferences change; shared asset materials remain untouched.
             Cyan=Own(Cyan);Amber=Own(Amber);Lime=Own(Lime);
             Run=new HandFleetRun(Settings,Mission);
@@ -80,14 +87,14 @@ namespace HandFleet.Integration
             Run.AssistEnabled=!Mission.GestureCampaign && !Mission.Arcade && (PlayerPrefs.GetInt("HandFleet.Assist",0)!=0 || !Player.IsXR);
             reduced=PlayerPrefs.GetInt("HandFleet.Reduced",0)!=0;alternate=PlayerPrefs.GetInt("HandFleet.Palette",0)!=0;volume=PlayerPrefs.GetFloat("HandFleet.Volume",.35f);
             best=PlayerPrefs.GetInt(ScoreKey,0);bestAssisted=PlayerPrefs.GetInt(ScoreKey+".Assisted",0);ApplyPalette();
-            if(Mission.Arcade){scores=ArcadeLeaderboard.Parse(PlayerPrefs.GetString(TableKey,""));best=Mathf.Max(best,scores.Best);}
+            if(Mission.Arcade){scores=ArcadeLeaderboard.Parse(PlayerPrefs.GetString(TableKey,""));best=Mathf.Max(best,scores.Best);hangar=FleetHangar.Parse(PlayerPrefs.GetString(HangarKey,""));}
             visuals=Arena.gameObject.AddComponent<FleetVisuals>();visuals.Settings=Settings;visuals.Art=Art;
             visuals.Ivory=Ivory;visuals.Graphite=Graphite;visuals.Cyan=Cyan;visuals.Amber=Amber;visuals.Lime=Lime;visuals.Pink=Pink;visuals.Trail=EngineTrail;visuals.Build(Run);
             BuildScenery();BuildConsole();effects=Arena.gameObject.AddComponent<FleetEffects>();effects.Build(Run,Art,Cyan,Amber,Lime,Ivory);
             if(Player.IsXR) {hands=new FleetHandHider(Player.XRRig.transform);metaInput=new MetaFleetInput(Player,Arena);InputProvider??=metaInput;Application.targetFrameRate=90;if(OVRManager.display!=null)OVRManager.display.displayFrequency=90;}
             else {desktopInput=new DesktopFleetInput();InputProvider??=desktopInput;}
             if(Run.GestureRules)Arena.gameObject.AddComponent<GesturePresentation>().Build(Run,Player.ViewCamera.transform,Cyan,Amber);
-            else if(Run.ArcadeRules){arcade=Arena.gameObject.AddComponent<ArcadePresentation>();arcade.Build(Run,Player.ViewCamera.transform);arcade.Leaderboard=scores.Display(0);}
+            else if(Run.ArcadeRules){arcade=Arena.gameObject.AddComponent<ArcadePresentation>();arcade.Build(Run,Player.ViewCamera.transform,Cyan,Lime);arcade.SetLibrary(Art,effects);arcade.Leaderboard=scores.Display(0);}
             Run.Feedback+=OnFeedback;
             inputAt=Time.unscaledTime+.5f;LastInput=InputProvider.Read();
             if(PreviewAutoStart&&!Player.IsXR) {PreviewAutoStart=false;Run.Start(LastInput);}
@@ -112,6 +119,7 @@ namespace HandFleet.Integration
         }
         void BuildScenery()
         {
+            if(BuildStation())return;
             if(Mission.GestureCampaign||Mission.Arcade)
             {
                 var cage=FleetGeometry.Root(Arena,"Surrounding combat chamber");
@@ -203,13 +211,15 @@ namespace HandFleet.Integration
             go.transform.localPosition=new Vector3(0,.025f,-.035f);go.transform.localScale=new Vector3(width,.052f,.016f);
             go.GetComponent<Renderer>().sharedMaterial=Graphite;go.GetComponent<Collider>().isTrigger=true;
             var button=go.AddComponent<FleetControl>();button.Width=width;button.Kind=kind;button.Visible=visible;
-            button.Action=()=>{if(!CanPress()||action==null)return;Debug.Log("HANDFLEET_BUTTON "+button.Label.text);action();inputAt=Time.unscaledTime+.35f;waitRelease=true;};
+            button.Action=()=>{if(action==null)return;if(!CanPress()){Debug.Log($"HANDFLEET_PRESS_BLOCKED {text} nearShip={HandNearShip()} carrying={carrier>=0} wait={waitRelease||Time.unscaledTime<inputAt}");return;}Debug.Log("HANDFLEET_BUTTON "+button.Label.text.Split('\n')[0]);action();inputAt=Time.unscaledTime+.35f;waitRelease=true;};
             if(kind==ControlKind.Hold)button.HoldAction=action;
             var labelRoot=FleetGeometry.Root(go.transform,"Label");labelRoot.localScale=new Vector3(1/width,1/.052f,1/.016f);
             button.Label=Label(labelRoot,text,new Vector3(-width/2+.015f,0,-.013f),.024f,Color.white);
             // A pinch on a hold or slider control is not a press: those act from Update / FleetSlider.
             Action press=kind==ControlKind.Press?button.Press:()=>{};
-            go.AddComponent<MetaMenuButton>().Initialize(press,()=>CanPress()&&visible(),(hover,selected)=>{button.Hovered=hover;button.Held=selected;button.Label.color=selected?Color.yellow:hover?Color.cyan:Color.white;},new Vector3(0,0,-.51f),Quaternion.identity);
+            var menu=go.AddComponent<MetaMenuButton>();menu.Initialize(press,()=>CanPress()&&visible(),(hover,selected)=>{button.Hovered=hover;button.Held=selected;button.Label.color=selected?Color.yellow:hover?Color.cyan:Color.white;},new Vector3(0,0,-.51f),Quaternion.identity);
+            // Pinch-from-afar goes through HandFleet's own pointer (HandFleetEntry.Pointer); the SDK ray would press twice.
+            if(menu.Ray)menu.Ray.enabled=false;
             controls.Add(button);return button;
         }
         static readonly int[] GestureHidden={6,10,11,14,15,16};
@@ -234,12 +244,14 @@ namespace HandFleet.Integration
         // Reaching for the parked ship points the hand ray at the console behind it, so a grab pinch could press a
         // button (the 2026-11-21 accidental quit was a pinch right after the ship went down). Clicks wait until both
         // hands are clear of the ship.
-        const float NearShip=.25f;
+        // 2026-12-07: this was any hand within 25 cm of the ship, which on PICO blocked every pinch from a distance (the parked
+        // ship sits between the player and the hangar, about where a pointing hand rests). Now it is the grab range itself,
+        // and for a pointer press only the pressing hand counts.
         bool HandNearShip()
         {
-            if(!Player.IsXR||!AwaitingGrab)return false;
-            for(int h=0;h<2;h++){var hand=LastInput.Hand(h);if(hand.Valid&&Vector3.Distance(hand.Palm.position,Run.Motor.Position)<NearShip)return true;}
-            return false;
+            if(!UsePointer||!AwaitingGrab)return false;
+            if(pointerHand>=0)return HandAtShip(LastInput.Hand(pointerHand));
+            return HandAtShip(LastInput.Left)||HandAtShip(LastInput.Right);
         }
         const float QuitHoldSeconds=1f;
         void UpdateQuitHold(float dt)
@@ -257,7 +269,10 @@ namespace HandFleet.Integration
             label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.GetComponent<Renderer>().sharedMaterial=label.font.material;
             label.text=text;label.characterSize=size*10/64;label.fontSize=64;label.anchor=TextAnchor.MiddleLeft;label.color=color;return label;
         }
-        bool CanPress()=>Run!=null&&calibrationTimer<0&&!waitRelease&&Time.unscaledTime>=inputAt&&!HandNearShip();
+        // No console presses while a hand carries the ship: its closing grip could pinch a key behind it.
+        bool CanPress()=>Run!=null&&calibrationTimer<0&&!waitRelease&&Time.unscaledTime>=inputAt&&!HandNearShip()&&carrier<0;
+        // The standalone app has no collection menu: the exit control quits.
+        void ExitGame()=>Application.Quit();
         void Primary()
         {
             switch(Run.State)
@@ -276,13 +291,21 @@ namespace HandFleet.Integration
             contactCapture=contact;calibrationTimer=3;
             message=contact?"Gently touch palms, fingers aligned forward. Hold until capture.":"Relax your chosen hand in handshake pose. Point fingers forward.";
         }
-        public void RestartRun() {resultsSaved=false;lastRank=0;if(arcade)arcade.Leaderboard=scores.Display(0);Run.Start(LastInput);}
+        public void RestartRun() {resultsSaved=false;lastRank=0;banked=0;Run.Loadout=hangar.Loadout;if(arcade)arcade.Leaderboard=scores.Display(0);Run.Start(LastInput);}
+        // Shards go into the hangar the moment they are collected, so a retry or a quit never loses them.
+        void BankShards()
+        {
+            int earned=Run.ShardsCollected-banked;if(earned<=0)return;
+            banked=Run.ShardsCollected;hangar.Add(earned);SaveHangar(false);
+        }
+        void SaveHangar(bool flush) {if(TestRun)return;PlayerPrefs.SetString(HangarKey,hangar.Serialize());if(flush)PlayerPrefs.Save();}
         // Starts immediately from the grabbing hand's current pose: that pose becomes neutral aim, no countdown.
         void Launch(int hand)
         {
             Run.Calibration.Dominant=hand;
-            if(!LastInput.Focused||!LastInput.Hand(hand).Valid){message="Bring your hand into view, then grab the drone.";return;}
+            if(!LastInput.Focused||!LastInput.Hand(hand).Valid){message="Bring your hand into view, then grab the drone.";if(Run.Carried){Run.ParkDrone();parked=true;}return;}
             RestartRun();if(Run.State!=RunState.Running)return;
+            Debug.Log($"HANDFLEET_LAUNCH hand={(hand==0?"left":"right")} primary={Run.Primary} vulcan={Run.WeaponLevel} shields={Run.Shields}");
             SavePreferences();parked=false;resultsAt=-1;grabArmed[0]=grabArmed[1]=false;
             message=Run.ArcadeRules?ArcadeBrief:"Protect the cyan core. Aim with your hand; weapons fire automatically. Back of hand: shield. Palm outward: laser above 80% energy.";
         }
@@ -294,14 +317,16 @@ namespace HandFleet.Integration
         }
         void UpdateGrab()
         {
-            if(!Idle){parked=false;resultsAt=-1;return;}
+            if(!Idle){parked=false;resultsAt=-1;carrier=-1;return;}
             if(Run.State==RunState.Results)
             {
                 // Let the defeat effect play where the drone fell, then return it to the launch cradle.
                 if(resultsAt<0)resultsAt=Time.unscaledTime;
-                if(!parked&&Time.unscaledTime-resultsAt>=ParkDelay){Run.ParkDrone();parked=true;grabArmed[0]=grabArmed[1]=false;}
+                if(!parked&&carrier<0&&Time.unscaledTime-resultsAt>=ParkDelay){Run.ParkDrone();parked=true;grabArmed[0]=grabArmed[1]=false;}
             }
-            if(!Player.IsXR||!AwaitingGrab)return;
+            if(!Player.IsXR)return;
+            if(carrier>=0){UpdateCarry();return;}
+            if(!AwaitingGrab)return;
             for(int h=0;h<2;h++)
             {
                 var hand=LastInput.Hand(h);bool grab=Grabbing(hand);
@@ -310,8 +335,33 @@ namespace HandFleet.Integration
                 if(!grabArmed[h])continue;
                 var reach=hand.Palm.position+hand.Forward*GrabReach;
                 if(Vector3.Distance(reach,Run.Motor.Position)>GrabRadius&&Vector3.Distance(hand.Palm.position,Run.Motor.Position)>GrabRadius)continue;
-                Launch(h);return;
+                if(!Run.ArcadeRules){Launch(h);return;}
+                carrier=h;parked=false;launchHold=carryLost=0;Run.Calibration.Dominant=h;Run.Carry(LastInput,h);
+                Debug.Log("HANDFLEET_GRAB hand="+(h==0?"left":"right"));return;
             }
+        }
+        // The carried ship follows the closed hand; turning the palm up and opening the hand launches it from the palm.
+        void UpdateCarry()
+        {
+            float dt=Time.unscaledDeltaTime;var hand=LastInput.Hand(carrier);
+            if(!LastInput.Focused||!hand.Valid)
+            {
+                carryLost+=dt;launchHold=0;
+                if(carryLost>=CarryLoss){carrier=-1;Run.ParkDrone();parked=true;grabArmed[0]=grabArmed[1]=false;}
+                return;
+            }
+            carryLost=0;Run.Carry(LastInput,carrier);
+            launchHold=PalmUp(hand)&&Open(hand)?launchHold+dt:0;
+            if(launchHold<Settings.LaunchDwell)return;
+            int h=carrier;carrier=-1;Launch(h);
+        }
+        bool PalmUp(FleetHand hand)=>Vector3.Dot(hand.Normal,Vector3.up)>=Settings.PalmUpDot;
+        bool Open(FleetHand hand)
+        {
+            if(hand.Pinching)return false;
+            int n=0;float curl=0;for(int f=0;f<4;f++)if((hand.ConfidentFingers&(1<<f))!=0){n++;curl+=hand.Curl(f);}
+            // No confident finger: judge by the pinch alone rather than never launching.
+            return n==0||curl/n<=Settings.OpenCurl;
         }
         void Update()
         {
@@ -346,12 +396,32 @@ namespace HandFleet.Integration
                     inputAt=Time.unscaledTime+.35f;waitRelease=true;
                 }
             }
-            else {Run.Tick(LastInput,dt);UpdateGrab();}
-            // Hands disappear while flying and come back when the ship is parked, crashed, paused or the hand is lost.
-            hands?.Apply(Run.State==RunState.Running||Run.State==RunState.Recovering);
+            else {Run.Tick(LastInput,dt);if(Run.ArcadeRules)BankShards();UpdateGrab();}
+            UpdatePointer(dt);LogDock();
+            // Pointer rays disappear while flying (and the hand meshes too, with HideHandsInFlight) and come back when the
+            // ship is parked, crashed, paused or the hand is lost.
+            // The SDK's rays stay hidden throughout (HandFleet draws its own pinch pointers); the hands come back while docked,
+            // so the player can see the hand that reaches for an upgrade card.
+            bool flying=(Run.State==RunState.Running||Run.State==RunState.Recovering)&&!Run.Docked;
+            hands?.Apply(true,flying&&(!Run.ArcadeRules||Settings.HideHandsInFlight));
             visuals.Present(Run,LastInput,Run.State==RunState.Running?dt:0,reduced);effects.Present(Run,reduced,volume);
+            if(station)station.Present(InSpace,dt);
+            PresentCradle(Time.unscaledDeltaTime);
+            PresentJourney(InSpace);
+            DimSky(Time.unscaledDeltaTime);
             if(Run.State==RunState.Results&&!resultsSaved)SaveResult();
             if(Time.unscaledTime>=uiAt){uiAt=Time.unscaledTime+.1f;UpdateConsole();}
+        }
+        bool dockOffered,docked;int dockPicks;
+        // One line per dock event in the device log, for playtest diagnosis.
+        void LogDock()
+        {
+            if(!Run.ArcadeRules)return;
+            if(Run.DockOffered&&!dockOffered)Debug.Log("HANDFLEET_DOCK offered wave="+Run.Wave);
+            if(Run.Docked&&!docked)Debug.Log("HANDFLEET_DOCK locked cards="+Run.DockCards[0]+","+Run.DockCards[1]+","+Run.DockCards[2]);
+            if(Run.DockCount>dockPicks)Debug.Log("HANDFLEET_DOCK picked count="+Run.DockCount);
+            else if(dockOffered&&!Run.DockOffered&&!Run.Docked&&Run.State==RunState.Running)Debug.Log("HANDFLEET_DOCK expired");
+            dockOffered=Run.DockOffered;docked=Run.Docked;dockPicks=Run.DockCount;
         }
         void DesktopMenu()
         {
@@ -441,8 +511,8 @@ namespace HandFleet.Integration
         {
             hands?.Restore();
             if(Run!=null)Run.Feedback-=OnFeedback;
-            foreach(var m in ownedMaterials)if(m)Destroy(m);
             presentation?.Dispose();
+            foreach(var m in ownedMaterials)if(m)Destroy(m);
         }
     }
     public enum ControlKind { Press, Hold, Slider }

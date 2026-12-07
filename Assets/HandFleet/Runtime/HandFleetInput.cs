@@ -9,6 +9,9 @@ namespace HandFleet
         public Vector4 Curls;
         public float ThumbCurl;
         public int ConfidentFingers;
+        // Index fingertip and the point between index and thumb tips (play-area space); only when HasTip.
+        public Vector3 Tip, PinchPoint;
+        public bool HasTip;
         public float Curl(int finger) => (ConfidentFingers & (1<<finger))==0 ? 0 : finger==4?ThumbCurl:Curls[finger];
     }
     public struct FleetInput

@@ -104,15 +104,25 @@ namespace HandFleet
             if(speed>0) Rotation=Quaternion.AngleAxis(speed*dt,angularVelocity/speed)*Rotation;
         }
         public bool Tethered { get; private set; }
-        // Arcade hold: on grab the ship snaps onto the palm and stays exactly there (no hand-to-ship offset); only the
-        // ship's orientation relative to the hand is captured, so it keeps pointing the way it faced when grabbed.
+        // Arcade hold: the ship rides the hand rigidly, hovering over the palm: nose along the fingers, top out of the palm,
+        // so turning the hand turns the ship whichever way it is held. The seat is palmDepth metres out of the palm and
+        // forward metres toward the fingers; SetLift moves it along the palm normal (the take-off rises from the palm).
         public bool Rigid { get; private set; }
-        Vector3 gripPosition; Quaternion gripRotation=Quaternion.identity;
-        public void Grip(FleetInput input,int hand)
+        Vector3 gripPosition,gripBase,gripLift; Quaternion gripRotation=Quaternion.identity;
+        public void Grip(FleetInput input,int hand,float palmDepth=0,float forward=0)
         {
-            var palm=input.Hand(hand).Palm;
-            gripPosition=Vector3.zero; gripRotation=Quaternion.Inverse(palm.rotation)*Rotation; Rigid=true; ClearFollow();
-            Position=palm.position; Previous=Target=Position; Velocity=Vector3.zero; Tethered=false;
+            var held=input.Hand(hand); var palm=held.Palm; var toHand=Quaternion.Inverse(palm.rotation);
+            gripBase=toHand*(held.Forward*forward); gripLift=toHand*held.Normal; gripPosition=gripBase+gripLift*palmDepth;
+            gripRotation=toHand*SeatRotation(held); Rigid=true; ClearFollow();
+            Position=palm.position+palm.rotation*gripPosition; Rotation=palm.rotation*gripRotation; Previous=Target=Position; Velocity=Vector3.zero; Tethered=false;
+        }
+        public void SetLift(float palmDepth) { if(Rigid) gripPosition=gripBase+gripLift*palmDepth; }
+        // Ship orientation on a hand: forward along the fingers, up out of the palm.
+        public static Quaternion SeatRotation(FleetHand hand)
+        {
+            var forward=hand.Forward.sqrMagnitude>.25f?hand.Forward:hand.Palm.rotation*Vector3.forward;
+            var up=hand.Normal.sqrMagnitude>.25f?hand.Normal:hand.Palm.rotation*Vector3.up;
+            return Quaternion.LookRotation(forward,up);
         }
         public void Release() { ClearFollow(); Rigid=false; gripPosition=Vector3.zero; gripRotation=Quaternion.identity; }
         void Held(FleetInput input,int hand)

@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace HandFleet
 {
-    public enum EnemyFamily { Needle, Tumbler, Spindle, Lancer, Comet, Gatekeeper, Sentry, Grenadier, Sniper, Frigate, Battleship, Carrier, Follower, Skipper, Shutter, Bell }
+    public enum EnemyFamily { Needle, Tumbler, Spindle, Lancer, Comet, Gatekeeper, Sentry, Grenadier, Sniper, Frigate, Battleship, Carrier, Follower, Skipper, Shutter, Bell, BossPod, BossNode, BossTurret, BossPetal }
     [CreateAssetMenu(menuName="HandFleet/Attack pattern")]
     public sealed class HandFleetPattern : ScriptableObject
     {

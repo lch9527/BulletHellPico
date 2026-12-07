@@ -1,0 +1,4007 @@
+{
+ "A01_Asteroid_a": {
+  "note": "背景小行星(圆钝块)，约 1.0 m，枢轴=包围盒中心，平直面片着色。HF_Rock + 少量 HF_RockLight 亮面",
+  "tris": 168,
+  "size_m_unity_xyz": [
+   1.0044,
+   0.7819,
+   0.9567
+  ],
+  "parts": {
+   "Body": {
+    "tris": 168,
+    "materials": [
+     "HF_Rock",
+     "HF_RockLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Rock",
+   "HF_RockLight"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "A01_Asteroid_b": {
+  "note": "背景小行星(长条块)，约 1.2 m，枢轴=包围盒中心，平直面片着色。HF_Rock + 少量 HF_RockLight 亮面",
+  "tris": 154,
+  "size_m_unity_xyz": [
+   1.0945,
+   0.5741,
+   0.7239
+  ],
+  "parts": {
+   "Body": {
+    "tris": 154,
+    "materials": [
+     "HF_Rock",
+     "HF_RockLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Rock",
+   "HF_RockLight"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "A01_Asteroid_c": {
+  "note": "背景小行星(扁平碎片)，约 1.0 m，枢轴=包围盒中心，平直面片着色。HF_Rock + 少量 HF_RockLight 亮面",
+  "tris": 150,
+  "size_m_unity_xyz": [
+   0.9386,
+   0.544,
+   0.8742
+  ],
+  "parts": {
+   "Body": {
+    "tris": 150,
+    "materials": [
+     "HF_Rock",
+     "HF_RockLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Rock",
+   "HF_RockLight"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "A01_Asteroid_d": {
+  "note": "背景小行星(坑洼块)，约 0.9 m，枢轴=包围盒中心，平直面片着色。HF_Rock + 少量 HF_RockLight 亮面",
+  "tris": 176,
+  "size_m_unity_xyz": [
+   0.9547,
+   0.8702,
+   0.9557
+  ],
+  "parts": {
+   "Body": {
+    "tris": 176,
+    "materials": [
+     "HF_Rock",
+     "HF_RockLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Rock",
+   "HF_RockLight"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "B01_WardenHull": {
+  "note": "Boss 战舰外框 v2(可分阶段破坏)：翼展 1.88 m，中心圆孔直径 0.56 m。Frame=始终保留的骨架(枪铁肋/内壳/下颌+橙色余烬灯条)；Armor_Pod_L/R=翼外段装甲，Armor_Turret_L/R=翼内段上部装甲(含炮塔座围壳)，Armor_Ring=中心环外罩，五块装甲各为独立网格，隐藏任意一块都露出骨架；Lights=玫红灯条。原点=核心中心，正面朝 +Z。Core 放核心；Pod_L/R 放 B02；Node 1..3 放 B03；Turret_L/R 放 B04；Petal 1..4=四片 B05 的中心标记",
+  "tris": 3018,
+  "size_m_unity_xyz": [
+   1.885,
+   0.695,
+   0.3083
+  ],
+  "parts": {
+   "Armor_Pod_L": {
+    "tris": 128,
+    "materials": [
+     "Enamel",
+     "Gunmetal",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor_Pod_R": {
+    "tris": 128,
+    "materials": [
+     "Enamel",
+     "Gunmetal",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor_Ring": {
+    "tris": 564,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor_Turret_L": {
+    "tris": 112,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor_Turret_R": {
+    "tris": 112,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Frame": {
+    "tris": 1668,
+    "materials": [
+     "Gunmetal",
+     "HF_Emit_Engine",
+     "Titanium",
+     "EnamelShadow",
+     "Enamel"
+    ]
+   },
+   "Lights": {
+    "tris": 306,
+    "materials": [
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Core",
+   "Node 1",
+   "Node 2",
+   "Node 3",
+   "Petal 1",
+   "Petal 2",
+   "Petal 3",
+   "Petal 4",
+   "Pod_L",
+   "Pod_R",
+   "Turret_L",
+   "Turret_R"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "HF_Emit_Engine",
+   "Rose",
+   "Titanium"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "B02_WeaponPod": {
+  "note": "Boss 炮舱 长 0.26 m：Shell=陶瓷壳+橙色卡箍(枢轴=舱心)，Barrel=枪铁炮管+玫红炮口(枢轴=炮管根部，可后坐)。Break1/Break2=从壳上切下的两块陶瓷装甲(阶段 1/2 隐藏)，壳体在其下自带暗色凹槽；Scar1/Scar2=凹槽里的橙色发光线圈(对应阶段起显示)。Muzzle=炮口；原点=舱心，挂在 B01 的 Pod_L/Pod_R",
+  "tris": 830,
+  "size_m_unity_xyz": [
+   0.1426,
+   0.1522,
+   0.2609
+  ],
+  "parts": {
+   "Barrel": {
+    "tris": 120,
+    "materials": [
+     "Gunmetal",
+     "Rose",
+     "Titanium"
+    ]
+   },
+   "Break1": {
+    "tris": 12,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Break2": {
+    "tris": 18,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Scar1": {
+    "tris": 54,
+    "materials": [
+     "HF_Emit_Engine",
+     "Titanium"
+    ]
+   },
+   "Scar2": {
+    "tris": 76,
+    "materials": [
+     "HF_Emit_Engine",
+     "Titanium"
+    ]
+   },
+   "Shell": {
+    "tris": 550,
+    "materials": [
+     "Ceramic",
+     "Gunmetal",
+     "HF_Orange"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Ceramic",
+   "Gunmetal",
+   "HF_Emit_Engine",
+   "HF_Orange",
+   "Rose",
+   "Titanium"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "B03_ShieldNode": {
+  "note": "护盾发射节点 直径 0.08 m：Base=钛金属底座+三爪，Glow=紫色发光核(HF_Emit_Violet，枢轴=核心)。Break1/Break2=底座盘面的两块扇形壳片，Scar1/Scar2=其下的橙色发光裂纹。原点=底座底面中心，发射方向 +Z，挂在 B01 的 Node 1..3",
+  "tris": 310,
+  "size_m_unity_xyz": [
+   0.08,
+   0.08,
+   0.0572
+  ],
+  "parts": {
+   "Base": {
+    "tris": 234,
+    "materials": [
+     "Titanium",
+     "Gunmetal"
+    ]
+   },
+   "Break1": {
+    "tris": 8,
+    "materials": [
+     "Titanium"
+    ]
+   },
+   "Break2": {
+    "tris": 8,
+    "materials": [
+     "Titanium"
+    ]
+   },
+   "Glow": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Violet"
+    ]
+   },
+   "Scar1": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   },
+   "Scar2": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "Gunmetal",
+   "HF_Emit_Engine",
+   "HF_Emit_Violet",
+   "Titanium"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "B04_Turret": {
+  "note": "Boss 双管炮塔 宽 0.14 m：Base=钛转盘+枪铁内体+中脊，Barrel=双六角炮管+玫红炮口(枢轴=炮管根部，可后坐)。Break1/Break2=左/右半搪瓷装甲(阶段 1/2 隐藏)，Scar1/Scar2=内体上的橙色发光裂纹。Muzzle=两炮口之间；原点=底面中心，炮口朝 +Z，挂在 B01 的 Turret_L/Turret_R",
+  "tris": 384,
+  "size_m_unity_xyz": [
+   0.14,
+   0.112,
+   0.1515
+  ],
+  "parts": {
+   "Barrel": {
+    "tris": 176,
+    "materials": [
+     "Gunmetal",
+     "Rose",
+     "Titanium"
+    ]
+   },
+   "Base": {
+    "tris": 76,
+    "materials": [
+     "Titanium",
+     "Gunmetal",
+     "EnamelShadow"
+    ]
+   },
+   "Break1": {
+    "tris": 30,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Break2": {
+    "tris": 30,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Scar1": {
+    "tris": 36,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   },
+   "Scar2": {
+    "tris": 36,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "HF_Emit_Engine",
+   "Rose",
+   "Titanium"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "B05_CorePetal": {
+  "note": "核心护甲瓣(四分之一圆，沿 45° 对角线)：半径 0.04–0.25 m，厚 0.02 m，位于核心中心前方 0.12–0.16 m。Plate=枪铁底板，Break1=内圈搪瓷甲片，Break2=外圈甲片，Scar1/Scar2=底板上的橙色发光裂纹。原点=核心中心：放四份并绕前向轴转 0/90/180/270°，相邻瓣间隙 8 mm",
+  "tris": 150,
+  "size_m_unity_xyz": [
+   0.246,
+   0.246,
+   0.039
+  ],
+  "parts": {
+   "Break1": {
+    "tris": 28,
+    "materials": [
+     "EnamelLight"
+    ]
+   },
+   "Break2": {
+    "tris": 34,
+    "materials": [
+     "Enamel"
+    ]
+   },
+   "Plate": {
+    "tris": 44,
+    "materials": [
+     "Gunmetal"
+    ]
+   },
+   "Scar1": {
+    "tris": 22,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   },
+   "Scar2": {
+    "tris": 22,
+    "materials": [
+     "HF_Emit_Engine"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "Gunmetal",
+   "HF_Emit_Engine"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "D00_FlightDeck": {
+  "note": "飞行台整件(D01–D04 同一层级)。活动件: Key_Settings / Key_Menu / Drawer / SliderKnob / GuideLight_L/R / LaunchArrow / StatusLed / WindowCover",
+  "tris": 3300,
+  "size_m_unity_xyz": [
+   0.297,
+   0.2078,
+   0.21
+  ],
+  "parts": {
+   "Cradle": {
+    "tris": 948,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_Graphite"
+    ]
+   },
+   "Drawer": {
+    "tris": 432,
+    "materials": [
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_Bone",
+     "HF_Emit_Cyan"
+    ]
+   },
+   "GuideLight_L": {
+    "tris": 44,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "GuideLight_R": {
+    "tris": 44,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Key_Menu": {
+    "tris": 120,
+    "materials": [
+     "HF_Orange",
+     "HF_Graphite"
+    ]
+   },
+   "Key_Settings": {
+    "tris": 120,
+    "materials": [
+     "HF_Bone",
+     "HF_Graphite"
+    ]
+   },
+   "LaunchArrow": {
+    "tris": 40,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Readout_Best": {
+    "tris": 12,
+    "materials": [
+     "HF_Carbon"
+    ]
+   },
+   "Readout_Power": {
+    "tris": 12,
+    "materials": [
+     "HF_Carbon"
+    ]
+   },
+   "Shell": {
+    "tris": 1368,
+    "materials": [
+     "HF_Bone",
+     "HF_Hull",
+     "HF_Carbon",
+     "HF_Graphite",
+     "HF_BoneShade"
+    ]
+   },
+   "SliderKnob": {
+    "tris": 72,
+    "materials": [
+     "HF_Orange",
+     "HF_Graphite"
+    ]
+   },
+   "StatusLed": {
+    "tris": 12,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "WindowCover": {
+    "tris": 76,
+    "materials": [
+     "HF_Glass",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [
+   "Dock",
+   "Panel_Center"
+  ],
+  "materials": [
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Glass",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D01_Cradle": {
+  "note": "双轨托座。原点=停泊飞船原点(核心球心)。橙色 V 形托面贴合两侧尾舱，中部下挖",
+  "tris": 948,
+  "size_m_unity_xyz": [
+   0.122,
+   0.052,
+   0.1495
+  ],
+  "parts": {
+   "Cradle": {
+    "tris": 948,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [
+   "Dock"
+  ],
+  "materials": [
+   "HF_Bone",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D02_ConsoleShell": {
+  "note": "飞行台外壳(底座+斜面仪表台)。Readout_Best / Readout_Power 为两个数字窗平面，StatusLed 独立；背部有维护盖",
+  "tris": 1404,
+  "size_m_unity_xyz": [
+   0.297,
+   0.2078,
+   0.198
+  ],
+  "parts": {
+   "Readout_Best": {
+    "tris": 12,
+    "materials": [
+     "HF_Carbon"
+    ]
+   },
+   "Readout_Power": {
+    "tris": 12,
+    "materials": [
+     "HF_Carbon"
+    ]
+   },
+   "Shell": {
+    "tris": 1368,
+    "materials": [
+     "HF_Bone",
+     "HF_Hull",
+     "HF_Carbon",
+     "HF_Graphite",
+     "HF_BoneShade"
+    ]
+   },
+   "StatusLed": {
+    "tris": 12,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [
+   "Panel_Center"
+  ],
+  "materials": [
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_Hull"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D03_Drawer": {
+  "note": "设置抽屉，枢轴=闭合时面板中心，沿 -Y 拉出最多 0.07 m。内有音量滑轨与两个开关位",
+  "tris": 432,
+  "size_m_unity_xyz": [
+   0.0795,
+   0.0275,
+   0.1023
+  ],
+  "parts": {
+   "Drawer": {
+    "tris": 432,
+    "materials": [
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_Bone",
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Bone",
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D03_KeyCap": {
+  "note": "共用键帽 35.5×21.5 mm，枢轴=底面中心，沿 -Y 按下 2 mm；橙色键换材质 HF_Orange",
+  "tris": 120,
+  "size_m_unity_xyz": [
+   0.0355,
+   0.0215,
+   0.0115
+  ],
+  "parts": {
+   "KeyCap": {
+    "tris": 120,
+    "materials": [
+     "HF_Bone",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Bone",
+   "HF_Graphite"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D03_SliderKnob": {
+  "note": "音量滑钮，枢轴=滑轨中心，沿 X ±0.025 m 移动",
+  "tris": 72,
+  "size_m_unity_xyz": [
+   0.01,
+   0.0068,
+   0.012
+  ],
+  "parts": {
+   "SliderKnob": {
+    "tris": 72,
+    "materials": [
+     "HF_Orange",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D04_GuideLight": {
+  "note": "托槽导光条 84 mm，枢轴=中心；左右各一条，嵌在托槽外侧槽内",
+  "tris": 44,
+  "size_m_unity_xyz": [
+   0.0024,
+   0.0058,
+   0.084
+  ],
+  "parts": {
+   "GuideLight": {
+    "tris": 44,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D04_LaunchArrow": {
+  "note": "启动箭头(双折线)，独立网格，平放，指向 +Z(机身)",
+  "tris": 40,
+  "size_m_unity_xyz": [
+   0.044,
+   0.002,
+   0.048
+  ],
+  "parts": {
+   "LaunchArrow": {
+    "tris": 40,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D04_WindowCover": {
+  "note": "仪表窗烟色罩(含石墨边框)，位置已对齐 D02 斜面",
+  "tris": 76,
+  "size_m_unity_xyz": [
+   0.091,
+   0.033,
+   0.0249
+  ],
+  "parts": {
+   "WindowCover": {
+    "tris": 76,
+    "materials": [
+     "HF_Glass",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Glass",
+   "HF_Graphite"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "D05_Pedestal": {
+  "note": "拓展: 落地底座。原点=停泊点；默认停泊点离地 1.05 m。Pedestal_Column 枢轴在顶端，可沿 Y 缩放适配高度",
+  "tris": 912,
+  "size_m_unity_xyz": [
+   0.4534,
+   0.921,
+   0.4534
+  ],
+  "parts": {
+   "Pedestal_Base": {
+    "tris": 544,
+    "materials": [
+     "HF_Graphite",
+     "HF_Hull",
+     "HF_Orange"
+    ]
+   },
+   "Pedestal_Column": {
+    "tris": 148,
+    "materials": [
+     "HF_Graphite",
+     "HF_Bone",
+     "HF_Orange"
+    ]
+   },
+   "Pedestal_Head": {
+    "tris": 220,
+    "materials": [
+     "HF_Graphite",
+     "HF_Orange"
+    ]
+   }
+  },
+  "nodes": [
+   "Floor"
+  ],
+  "materials": [
+   "HF_Bone",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_FlightDeck.blend"
+ },
+ "E01_WallPanel": {
+  "note": "弧面壁板 22.5°，枢轴=内面底边中点。Unity 摆放: pos=(R·sinθ,0,R·cosθ), yaw=θ, R=3",
+  "tris": 824,
+  "size_m_unity_xyz": [
+   1.2096,
+   3.0,
+   0.1904
+  ],
+  "parts": {
+   "Body": {
+    "tris": 824,
+    "materials": [
+     "HF_HullDark",
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_HullLight"
+    ]
+   }
+  },
+  "nodes": [
+   "Snap_Lamp",
+   "Snap_Ruler"
+  ],
+  "materials": [
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E02_ArchBeam": {
+  "note": "承重拱架横梁 22.5° 弧段，枢轴=环心地面。灯面材质槽 HF_Emit_Warm 独立",
+  "tris": 416,
+  "size_m_unity_xyz": [
+   1.1327,
+   0.284,
+   0.3606
+  ],
+  "parts": {
+   "Body": {
+    "tris": 416,
+    "materials": [
+     "HF_Alloy",
+     "HF_Graphite",
+     "HF_Emit_Warm"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Emit_Warm",
+   "HF_Graphite"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E02_ArchFoot_L": {
+  "note": "拱脚(立柱+橙色肘节+斜撑)，枢轴=环心地面，立在壁板接缝前。L/R 镜像，斜撑朝向跨内",
+  "tris": 640,
+  "size_m_unity_xyz": [
+   0.96,
+   2.86,
+   0.389
+  ],
+  "parts": {
+   "Body": {
+    "tris": 640,
+    "materials": [
+     "HF_Alloy",
+     "HF_Orange",
+     "HF_Graphite",
+     "HF_Carbon",
+     "HF_HullLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E02_ArchFoot_R": {
+  "note": "拱脚(立柱+橙色肘节+斜撑)，枢轴=环心地面，立在壁板接缝前。L/R 镜像，斜撑朝向跨内",
+  "tris": 640,
+  "size_m_unity_xyz": [
+   0.96,
+   2.86,
+   0.389
+  ],
+  "parts": {
+   "Body": {
+    "tris": 640,
+    "materials": [
+     "HF_Alloy",
+     "HF_Orange",
+     "HF_Graphite",
+     "HF_Carbon",
+     "HF_HullLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E03_FloorHub": {
+  "note": "地板中心盘 r=0.6，带飞行台底座插槽",
+  "tris": 1328,
+  "size_m_unity_xyz": [
+   1.224,
+   0.11,
+   1.224
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1328,
+    "materials": [
+     "HF_Hull",
+     "HF_Orange",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Carbon"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E03_FloorRail": {
+  "note": "拓展: 护栏 22.5° 弧段(橙色扶手)，枢轴=环心，立在外平板 r=2.62",
+  "tris": 352,
+  "size_m_unity_xyz": [
+   1.0584,
+   0.9608,
+   0.1351
+  ],
+  "parts": {
+   "Body": {
+    "tris": 352,
+    "materials": [
+     "HF_Graphite",
+     "HF_Orange"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E03_FloorSector": {
+  "note": "扇形地板 22.5°，枢轴=环心，顶面 z=0。Inner=内平板(r<1.465，起飞时随玩家留下)；Body=格栅带(r 1.48–2.35) + 橙色环线 + 外平板",
+  "tris": 1068,
+  "size_m_unity_xyz": [
+   1.2096,
+   0.105,
+   2.5115
+  ],
+  "parts": {
+   "Body": {
+    "tris": 824,
+    "materials": [
+     "HF_Carbon",
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Hull",
+     "HF_HullDark"
+    ]
+   },
+   "Inner": {
+    "tris": 244,
+    "materials": [
+     "HF_Carbon",
+     "HF_Hull",
+     "HF_HullDark",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E04_ServiceDoor": {
+  "note": "检修门模块，替换一个壁板位，枢轴同 E01。净宽 0.85 高 2.0。Door_Leaf_L/R 可沿 X 外滑 0.42 m 开门",
+  "tris": 1608,
+  "size_m_unity_xyz": [
+   1.2096,
+   3.0,
+   0.2601
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1160,
+    "materials": [
+     "HF_HullDark",
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Orange",
+     "HF_Alloy",
+     "HF_Emit_Amber",
+     "HF_Carbon"
+    ]
+   },
+   "Door_Leaf_L": {
+    "tris": 224,
+    "materials": [
+     "HF_Bone",
+     "HF_BoneShade",
+     "HF_Carbon",
+     "HF_Graphite"
+    ]
+   },
+   "Door_Leaf_R": {
+    "tris": 224,
+    "materials": [
+     "HF_Bone",
+     "HF_BoneShade",
+     "HF_Carbon",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [
+   "Snap_Lamp"
+  ],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Amber",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E05_ScoreWindow": {
+  "note": "观察窗/计分窗模块，替换一个壁板位，枢轴同 E01。净宽 0.95 高 0.45，窗心高 2.12。ScorePlane 为数字平面",
+  "tris": 1296,
+  "size_m_unity_xyz": [
+   1.2096,
+   3.0,
+   0.324
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1228,
+    "materials": [
+     "HF_HullDark",
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Glass": {
+    "tris": 12,
+    "materials": [
+     "HF_Glass"
+    ]
+   },
+   "RecessBox": {
+    "tris": 44,
+    "materials": [
+     "HF_Carbon"
+    ]
+   },
+   "ScorePlane": {
+    "tris": 12,
+    "materials": [
+     "HF_Carbon"
+    ]
+   }
+  },
+  "nodes": [
+   "Score_Anchor"
+  ],
+  "materials": [
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Glass",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E06_RulerStrip": {
+  "note": "距离标尺 1.6 m，枢轴=背面底端，贴在壁板接缝。Marks(刻度+端灯)独立网格可降亮",
+  "tris": 316,
+  "size_m_unity_xyz": [
+   0.075,
+   1.6,
+   0.0345
+  ],
+  "parts": {
+   "Body": {
+    "tris": 144,
+    "materials": [
+     "HF_Graphite",
+     "HF_HullLight"
+    ]
+   },
+   "Marks": {
+    "tris": 172,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E06_ServiceLamp": {
+  "note": "琥珀检修灯(带护笼)，枢轴=背面中心，只靠边使用",
+  "tris": 372,
+  "size_m_unity_xyz": [
+   0.11,
+   0.19,
+   0.0855
+  ],
+  "parts": {
+   "Body": {
+    "tris": 372,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Emit_Amber",
+   "HF_Graphite"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E06_SignalLampHead": {
+  "note": "信号灯头 直径 0.025 m，枢轴=背面中心，GPU 实例化",
+  "tris": 208,
+  "size_m_unity_xyz": [
+   0.025,
+   0.025,
+   0.0194
+  ],
+  "parts": {
+   "Body": {
+    "tris": 208,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Emit_Cyan",
+   "HF_Graphite"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E07_CeilingCap": {
+  "note": "顶盖中心盘 + 宽暖主灯环(灯面槽 HF_Emit_Warm)，枢轴=环心地面",
+  "tris": 1417,
+  "size_m_unity_xyz": [
+   1.48,
+   0.297,
+   1.48
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1417,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Hull",
+     "HF_Carbon",
+     "HF_Emit_Warm"
+    ]
+   }
+  },
+  "nodes": [
+   "KeyLight"
+  ],
+  "materials": [
+   "HF_Alloy",
+   "HF_Carbon",
+   "HF_Emit_Warm",
+   "HF_Graphite",
+   "HF_Hull"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E07_CeilingPetal": {
+  "note": "可开合顶盖瓣: 顶盖扇板 + 中心盖楔形 + 外侧屋面板/航行灯。Petal 枢轴=墙顶铰点(0, 2.98, 3.03)，绕本地 X 轴转动即向上向外打开；16 瓣替代 E07_CeilingSector + E07_CeilingCap",
+  "tris": 525,
+  "size_m_unity_xyz": [
+   1.2096,
+   0.72,
+   3.1
+  ],
+  "parts": {
+   "Petal": {
+    "tris": 525,
+    "materials": [
+     "HF_Hull",
+     "HF_HullDark",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Alloy",
+     "HF_Emit_Warm",
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Emit_Amber",
+   "HF_Emit_Warm",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Launch.blend"
+ },
+ "E07_CeilingSector": {
+  "note": "顶盖扇板 22.5°，枢轴=环心地面(顶盖在 z 2.88–3.56)。外侧折边压住墙顶接缝",
+  "tris": 298,
+  "size_m_unity_xyz": [
+   1.2096,
+   0.68,
+   2.4135
+  ],
+  "parts": {
+   "Body": {
+    "tris": 298,
+    "materials": [
+     "HF_Hull",
+     "HF_HullDark",
+     "HF_Graphite",
+     "HF_HullLight"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E08_WallPanel_Service": {
+  "note": "拓展: 检修壁板(百叶通风口+接线盒+线管)，只放在两侧/身后",
+  "tris": 1700,
+  "size_m_unity_xyz": [
+   1.2096,
+   3.0,
+   0.1904
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1700,
+    "materials": [
+     "HF_HullDark",
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Carbon",
+     "HF_Orange",
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Carbon",
+   "HF_Emit_Amber",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullDark",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Environment.blend"
+ },
+ "E09_HullRim": {
+  "note": "舱环外壳(r 3.10–3.27)，顶唇 + 外接缝 + 琥珀航行灯 + 青色低灯，枢轴=环心地面。太空里俯看站顶时用",
+  "tris": 3648,
+  "size_m_unity_xyz": [
+   6.58,
+   3.23,
+   6.58
+  ],
+  "parts": {
+   "Body": {
+    "tris": 3648,
+    "materials": [
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_HullLight",
+     "HF_Emit_Amber",
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Amber",
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullLight"
+  ],
+  "blend": "HF_Launch.blend"
+ },
+ "E11_LiftColumn": {
+  "note": "升降柱: Collar 固定在内地板下沿(r 1.20–1.465)；Stage 0–3 伸缩筒各长 2 m，枢轴=筒顶(z -0.30)，起飞时按下沉距离依次下移",
+  "tris": 8320,
+  "size_m_unity_xyz": [
+   2.956,
+   2.2,
+   2.956
+  ],
+  "parts": {
+   "Collar": {
+    "tris": 1152,
+    "materials": [
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Emit_Warm"
+    ]
+   },
+   "Stage 0": {
+    "tris": 1792,
+    "materials": [
+     "HF_Hull",
+     "HF_HullLight",
+     "HF_Graphite",
+     "HF_Emit_Amber"
+    ]
+   },
+   "Stage 1": {
+    "tris": 1792,
+    "materials": [
+     "HF_Hull",
+     "HF_HullLight",
+     "HF_Graphite",
+     "HF_Emit_Amber"
+    ]
+   },
+   "Stage 2": {
+    "tris": 1792,
+    "materials": [
+     "HF_Hull",
+     "HF_HullLight",
+     "HF_Graphite",
+     "HF_Emit_Amber"
+    ]
+   },
+   "Stage 3": {
+    "tris": 1792,
+    "materials": [
+     "HF_Hull",
+     "HF_HullLight",
+     "HF_Graphite",
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Amber",
+   "HF_Emit_Warm",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_HullLight",
+   "HF_Orange"
+  ],
+  "blend": "HF_Launch.blend"
+ },
+ "F01_Sentry": {
+  "note": "哨兵 首现01。Jaw 下移 4 mm = 横缝张开；Armor 4/5 为左右颊甲",
+  "tris": 832,
+  "size_m_unity_xyz": [
+   0.1417,
+   0.0695,
+   0.0759
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 108,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 2": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 64,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 64,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 84,
+    "materials": [
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 396,
+    "materials": [
+     "Gunmetal",
+     "Rose",
+     "Titanium"
+    ]
+   },
+   "Jaw": {
+    "tris": 28,
+    "materials": [
+     "EnamelShadow"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.12,
+  "blend": "HF_Fleet_01.blend"
+ },
+ "F02_Tumbler": {
+  "note": "翻滚方靶 首现02。绕 X 轴按 90° 翻转；Armor 1 为带方口的正面板，Armor 2/3/4 为顶/背/底方形印模板，Armor 5/6 为围住侧面滚轴大圆盖的侧板",
+  "tris": 3168,
+  "size_m_unity_xyz": [
+   0.176,
+   0.158,
+   0.158
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 240,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 376,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 3": {
+    "tris": 376,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 376,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 288,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 288,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1224,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_A.blend"
+ },
+ "F03_Follower": {
+  "note": "追击蜂 首现03。Armor 1 尖鼻、Armor 2/3 左右双钩、Armor 4 细长尾段、Armor 5 下颏板；击毁时这些零件向后甩",
+  "tris": 440,
+  "size_m_unity_xyz": [
+   0.0924,
+   0.0305,
+   0.105
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 20,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 20,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 44,
+    "materials": [
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 252,
+    "materials": [
+     "Gunmetal",
+     "Rose",
+     "Titanium"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.08,
+  "blend": "HF_Fleet_A.blend"
+ },
+ "F04_Skipper": {
+  "note": "跳针机 首现03。圆口偏低偏心；Armor 5/6/7 为由前到后逐级升高、逐级变小的三级背脊（对应 Skip 弹的三枚尾点），Armor 8 为左舷吊舱壳",
+  "tris": 2532,
+  "size_m_unity_xyz": [
+   0.1593,
+   0.107,
+   0.196
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 320,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 2": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 448,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 448,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 92,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 92,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 88,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 104,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 828,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_A.blend"
+ },
+ "F05_Sniper": {
+  "note": "长镜狙击机 首现04。长光筒穿过短环座并与细弹同轴，筒口单一小亮点提示蓄势；Armor 5/6 为后掠侧翼，Armor 7/8 为背鳍与腹鳍",
+  "tris": 1648,
+  "size_m_unity_xyz": [
+   0.12,
+   0.088,
+   0.1905
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 116,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 132,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 132,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 116,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 44,
+    "materials": [
+     "Enamel"
+    ]
+   },
+   "Armor 8": {
+    "tris": 44,
+    "materials": [
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 928,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.12,
+  "blend": "HF_Fleet_A.blend"
+ },
+ "F06_Needle": {
+  "note": "针刺机 首现06。Needle 为中央注射针(沿Y轴伸缩，玫红针尖在轴心)；Guard_T/Guard_B 为上下两片叉形护片，枢轴在尾端铰链；Armor 1/2 为左右颊甲，Armor 3 为尾罩，Armor 4-7 为尾翼",
+  "tris": 2708,
+  "size_m_unity_xyz": [
+   0.1136,
+   0.1136,
+   0.2384
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 192,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 4": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1520,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   },
+   "Guard_B": {
+    "tris": 244,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Guard_T": {
+    "tris": 244,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Needle": {
+    "tris": 132,
+    "materials": [
+     "Titanium",
+     "Gunmetal",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_B.blend"
+ },
+ "F07_Grenadier": {
+  "note": "散种机 首现07。正面六孔发射盘(Muzzle 1-6 自右上起顺序一孔一个)，中心玫红小灯；Armor 1-3 各包两根发射管，Armor 4 为尾罩，Armor 5-8 为尾翼",
+  "tris": 3464,
+  "size_m_unity_xyz": [
+   0.1536,
+   0.1397,
+   0.1814
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 308,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 308,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 308,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 192,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 5": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 2108,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle 1",
+   "Muzzle 2",
+   "Muzzle 3",
+   "Muzzle 4",
+   "Muzzle 5",
+   "Muzzle 6"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_B.blend"
+ },
+ "F08_Shutter": {
+  "note": "快门机 首现08。Leaf 1-3 为三片可分离快门叶片(枢轴在各自外缘铰链销)，叶片间保留三条暗缝，中心玫红眼；Armor 1-3 为外缘环甲，Armor 4 为尾罩，Armor 5-8 为尾翼",
+  "tris": 3812,
+  "size_m_unity_xyz": [
+   0.1657,
+   0.1663,
+   0.1836
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 92,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 92,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 92,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 192,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 5": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 60,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1928,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   },
+   "Leaf 1": {
+    "tris": 392,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Leaf 2": {
+    "tris": 392,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Leaf 3": {
+    "tris": 392,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_B.blend"
+ },
+ "F09_Frigate": {
+  "note": "护卫舰 首现09。Pod_L/Pod_R 为左右短舱外罩(枢轴在桥接关节，沿Y轴后坐)，各带一个圆形玫红炮口(Muzzle 1 左, 2 右)；Armor 1/2 下颚刃，Armor 3/4 外侧裙甲，Armor 5/6 背鳍，Armor 7 桥盖",
+  "tris": 2592,
+  "size_m_unity_xyz": [
+   0.1714,
+   0.119,
+   0.2025
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 68,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1508,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   },
+   "Pod_L": {
+    "tris": 296,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Pod_R": {
+    "tris": 296,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle 1",
+   "Muzzle 2"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_B.blend"
+ },
+ "F10_Spindle": {
+  "note": "纺锤机 首现10。Disc 绕 Z 轴自转；环盘 8 等分，7 个玫红发射口 (Muzzle 1-7)，正前方 (+Y) 的暗缺口为出口",
+  "tris": 3516,
+  "size_m_unity_xyz": [
+   0.2136,
+   0.242,
+   0.1979
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 86,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1028,
+    "materials": [
+     "Gunmetal",
+     "Titanium"
+    ]
+   },
+   "Disc": {
+    "tris": 1800,
+    "materials": [
+     "Gunmetal",
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow",
+     "Rose",
+     "Titanium"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle 1",
+   "Muzzle 2",
+   "Muzzle 3",
+   "Muzzle 4",
+   "Muzzle 5",
+   "Muzzle 6",
+   "Muzzle 7"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_C.blend"
+ },
+ "F11_Comet": {
+  "note": "彗星冲撞机 首现11。Armor 1/2 为上下撞角板（钛合金刃口属于 Chassis），右舷刃口一道斜玫红缝；Armor 4/5 后掠翼，Armor 6/7 立尾",
+  "tris": 1328,
+  "size_m_unity_xyz": [
+   0.2162,
+   0.0876,
+   0.2454
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 224,
+    "materials": [
+     "EnamelLight"
+    ]
+   },
+   "Armor 2": {
+    "tris": 100,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 128,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 102,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 102,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 88,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 88,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 496,
+    "materials": [
+     "Titanium",
+     "Gunmetal",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_C.blend"
+ },
+ "F12_Battleship": {
+  "note": "战列舰 首现12。炮梁与 7 个竖直炮口 (Muzzle 1-7) 属于 Chassis；Armor 6/7 为两端肩甲，可独立碎裂，不遮挡首尾炮口",
+  "tris": 2652,
+  "size_m_unity_xyz": [
+   0.353,
+   0.0886,
+   0.203
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 2": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 3": {
+    "tris": 100,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 4": {
+    "tris": 100,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 5": {
+    "tris": 172,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 6": {
+    "tris": 336,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow",
+     "Gunmetal"
+    ]
+   },
+   "Armor 7": {
+    "tris": 336,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow",
+     "Gunmetal"
+    ]
+   },
+   "Armor 8": {
+    "tris": 44,
+    "materials": [
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1340,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle 1",
+   "Muzzle 2",
+   "Muzzle 3",
+   "Muzzle 4",
+   "Muzzle 5",
+   "Muzzle 6",
+   "Muzzle 7"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.26,
+  "blend": "HF_Fleet_C.blend"
+ },
+ "F13_Carrier": {
+  "note": "蜂群母舰 首现13。两侧机库舱前开口略朝下，Muzzle 1/2 = 左右舱口（Follower 出生点）；Armor 1-4 舱壳，Armor 5 舰桥顶盖，Armor 8 独眼面板",
+  "tris": 3512,
+  "size_m_unity_xyz": [
+   0.458,
+   0.265,
+   0.2795
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 320,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 2": {
+    "tris": 320,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 3": {
+    "tris": 392,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 392,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 112,
+    "materials": [
+     "Enamel",
+     "EnamelLight"
+    ]
+   },
+   "Armor 6": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 44,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 192,
+    "materials": [
+     "Enamel"
+    ]
+   },
+   "Chassis": {
+    "tris": 1696,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle 1",
+   "Muzzle 2"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.36,
+  "blend": "HF_Fleet_C.blend"
+ },
+ "F14_Lancer": {
+  "note": "长矛机 首现14。两条导轨前伸越出判定球，轨尖外张并留有真实负空间；玫红条在轨尖内侧 (Chassis)。Armor 2/3 导轨护板，Armor 4/5 轨尖，Armor 6/7 肩甲+立鳍",
+  "tris": 2376,
+  "size_m_unity_xyz": [
+   0.189,
+   0.0965,
+   0.2382
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 196,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 124,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 3": {
+    "tris": 124,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 4": {
+    "tris": 180,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 5": {
+    "tris": 180,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 6": {
+    "tris": 156,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 7": {
+    "tris": 156,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 8": {
+    "tris": 92,
+    "materials": [
+     "EnamelShadow"
+    ]
+   },
+   "Chassis": {
+    "tris": 1168,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_D.blend"
+ },
+ "F15_Bell": {
+  "note": "钟罩机 首现15。罩口朝前下 25 度，口内玫红发射器；Armor 1 冠，Armor 2/3 上罩两半，Armor 4-8 五片裙甲，裙缘底部缺一段 (约 80 度) 即断面",
+  "tris": 3796,
+  "size_m_unity_xyz": [
+   0.1694,
+   0.1393,
+   0.1942
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 96,
+    "materials": [
+     "Enamel",
+     "EnamelLight",
+     "EnamelShadow"
+    ]
+   },
+   "Armor 2": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 3": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 4": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 5": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 6": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 7": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Armor 8": {
+    "tris": 292,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "EnamelLight"
+    ]
+   },
+   "Chassis": {
+    "tris": 1656,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.18,
+  "blend": "HF_Fleet_D.blend"
+ },
+ "F16_Gatekeeper": {
+  "note": "守门者 BOSS 首现16。Armor 1-4 骨白四分外壳 (上-X / 上+X / 下-X / 下+X)，十字槽、活塞与橙色卡箍在 Chassis；Iris 1-8 虹膜瓣 (轴在外缘虹膜环上，闭合时留中缝)；EmitterRing 珠环八位七发一空 (自 -X 端数第 3 位为空)；FanPorts 扇面五路薄缝；GlowCore 发光芯",
+  "tris": 11260,
+  "size_m_unity_xyz": [
+   0.5218,
+   0.5178,
+   0.4599
+  ],
+  "parts": {
+   "Armor 1": {
+    "tris": 844,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Armor 2": {
+    "tris": 844,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Armor 3": {
+    "tris": 844,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Armor 4": {
+    "tris": 844,
+    "materials": [
+     "Ceramic"
+    ]
+   },
+   "Chassis": {
+    "tris": 4368,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "HF_Orange"
+    ]
+   },
+   "EmitterRing": {
+    "tris": 864,
+    "materials": [
+     "Gunmetal",
+     "Titanium",
+     "Rose"
+    ]
+   },
+   "FanPorts": {
+    "tris": 556,
+    "materials": [
+     "Gunmetal",
+     "Rose",
+     "Titanium"
+    ]
+   },
+   "GlowCore": {
+    "tris": 80,
+    "materials": [
+     "Rose"
+    ]
+   },
+   "Iris 1": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 2": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 3": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 4": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 5": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 6": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 7": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   },
+   "Iris 8": {
+    "tris": 252,
+    "materials": [
+     "Enamel",
+     "EnamelShadow"
+    ]
+   }
+  },
+  "nodes": [
+   "Muzzle"
+  ],
+  "materials": [
+   "Ceramic",
+   "Enamel",
+   "EnamelShadow",
+   "Gunmetal",
+   "HF_Orange",
+   "Rose",
+   "Titanium"
+  ],
+  "hit_diameter_m": 0.48,
+  "blend": "HF_Fleet_D.blend"
+ },
+ "FX01_LockFrame": {
+  "note": "青白四角锁定框：单位方框(边长 1)，四角独立可收拢；AimDot=瞄线终点亮点",
+  "tris": 100,
+  "size_m_unity_xyz": [
+   1.0,
+   1.0,
+   0.0595
+  ],
+  "parts": {
+   "AimDot": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Corner 1": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Corner 2": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Corner 3": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Corner 4": {
+    "tris": 20,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "FX02_WarpRings": {
+  "note": "紫色跃迁预告：外环(半径 1)收缩、内环扩张、相向运动后相遇；两环独立，面朝 ±Y",
+  "tris": 816,
+  "size_m_unity_xyz": [
+   2.0,
+   2.0,
+   0.02
+  ],
+  "parts": {
+   "Ring_Inner": {
+    "tris": 384,
+    "materials": [
+     "HF_Emit_Violet"
+    ]
+   },
+   "Ring_Outer": {
+    "tris": 432,
+    "materials": [
+     "HF_Emit_Violet"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Violet"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "FX03_LancerBeam": {
+  "note": "长矛机危险束：单位长度(+Y)、直径 1 的八棱柱；WarningLine=琥珀细预告线。原点在起点",
+  "tris": 40,
+  "size_m_unity_xyz": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "parts": {
+   "Beam": {
+    "tris": 28,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   },
+   "WarningLine": {
+    "tris": 12,
+    "materials": [
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Amber",
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "FX04_ArmorShards": {
+  "note": "击毁碎甲 6 片(通用补充；首选仍是复用真实舰体装甲片)，外搪瓷内枪灰",
+  "tris": 72,
+  "size_m_unity_xyz": [
+   0.1326,
+   0.0085,
+   0.0679
+  ],
+  "parts": {
+   "Shard 1": {
+    "tris": 14,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   },
+   "Shard 2": {
+    "tris": 10,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   },
+   "Shard 3": {
+    "tris": 14,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   },
+   "Shard 4": {
+    "tris": 12,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   },
+   "Shard 5": {
+    "tris": 10,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   },
+   "Shard 6": {
+    "tris": 12,
+    "materials": [
+     "Enamel",
+     "Gunmetal"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "Enamel",
+   "Gunmetal"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "FX05_ShieldDome": {
+  "note": "拓展: 手势战役护盾罩(手背朝外)。半径 1 的前半球折面壳，单面，需双面/半透明材质",
+  "tris": 36,
+  "size_m_unity_xyz": [
+   1.9021,
+   2.0,
+   1.0
+  ],
+  "parts": {
+   "Dome": {
+    "tris": 36,
+    "materials": [
+     "HF_Shield"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Shield"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "P01_Kestrel": {
+  "note": "玩家机总成。原点=命中核心球心；全长 0.24 翼展 0.15；F0–F4 为手指驱动导流片(枢轴=铰点)",
+  "tris": 6252,
+  "size_m_unity_xyz": [
+   0.1506,
+   0.0763,
+   0.2415
+  ],
+  "parts": {
+   "Core": {
+    "tris": 960,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Cowl_L": {
+    "tris": 1280,
+    "materials": [
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_OrangeDark",
+     "HF_Graphite",
+     "HF_Emit_Engine"
+    ]
+   },
+   "Cowl_R": {
+    "tris": 1280,
+    "materials": [
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_OrangeDark",
+     "HF_Graphite",
+     "HF_Emit_Engine"
+    ]
+   },
+   "F0": {
+    "tris": 56,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange"
+    ]
+   },
+   "F1": {
+    "tris": 56,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange"
+    ]
+   },
+   "F2": {
+    "tris": 44,
+    "materials": [
+     "HF_Graphite"
+    ]
+   },
+   "F3": {
+    "tris": 44,
+    "materials": [
+     "HF_Graphite"
+    ]
+   },
+   "F4": {
+    "tris": 44,
+    "materials": [
+     "HF_Bone"
+    ]
+   },
+   "Frame": {
+    "tris": 1388,
+    "materials": [
+     "HF_Graphite",
+     "HF_Carbon",
+     "HF_Alloy"
+    ]
+   },
+   "Spine_L": {
+    "tris": 550,
+    "materials": [
+     "HF_Bone",
+     "HF_BoneShade",
+     "HF_Graphite"
+    ]
+   },
+   "Spine_R": {
+    "tris": 550,
+    "materials": [
+     "HF_Bone",
+     "HF_BoneShade",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [
+   "Dock",
+   "Engine",
+   "Engine_L",
+   "Engine_R",
+   "Muzzle"
+  ],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Emit_Engine",
+   "HF_Graphite",
+   "HF_Orange",
+   "HF_OrangeDark"
+  ],
+  "blend": "HF_Player.blend"
+ },
+ "P02_Core": {
+  "note": "判定核心球 直径 0.04，独立发光材质，不随闪烁放大",
+  "tris": 960,
+  "size_m_unity_xyz": [
+   0.04,
+   0.04,
+   0.04
+  ],
+  "parts": {
+   "Core": {
+    "tris": 960,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_Player.blend"
+ },
+ "S01_Bolt": {
+  "note": "友方弹 BOLT：青白前芯 + 分叉尾迹",
+  "tris": 120,
+  "size_m_unity_xyz": [
+   0.612,
+   0.48,
+   2.05
+  ],
+  "parts": {
+   "Body": {
+    "tris": 120,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S02_Pulse": {
+  "note": "脉冲 PULSE：哨兵/护卫舰的紧凑弹头",
+  "tris": 80,
+  "size_m_unity_xyz": [
+   0.9511,
+   1.0,
+   0.97
+  ],
+  "parts": {
+   "Body": {
+    "tris": 80,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S03_Dart": {
+  "note": "针弹 DART：针刺机与首阶段 Boss",
+  "tris": 24,
+  "size_m_unity_xyz": [
+   0.3464,
+   0.4,
+   2.6
+  ],
+  "parts": {
+   "Body": {
+    "tris": 24,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S04_Bead": {
+  "note": "珠弹 BEAD：实心珠，编出带缺口的环阵",
+  "tris": 80,
+  "size_m_unity_xyz": [
+   0.9511,
+   1.0,
+   1.0
+  ],
+  "parts": {
+   "Body": {
+    "tris": 80,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S05_Sliver": {
+  "note": "薄片 SLIVER：末阶段 Boss 的五路扇片",
+  "tris": 60,
+  "size_m_unity_xyz": [
+   0.5,
+   0.11,
+   1.9
+  ],
+  "parts": {
+   "Body": {
+    "tris": 60,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S06_Seed": {
+  "note": "种弹 SEED：散种机的六枚种形弹头",
+  "tris": 100,
+  "size_m_unity_xyz": [
+   0.9511,
+   0.82,
+   1.57
+  ],
+  "parts": {
+   "Body": {
+    "tris": 100,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S07_Sight": {
+  "note": "狙击弹 SIGHT：极细长轴 + 小而亮的弹尖",
+  "tris": 44,
+  "size_m_unity_xyz": [
+   0.3935,
+   0.44,
+   3.6071
+  ],
+  "parts": {
+   "Body": {
+    "tris": 44,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S08_Bar": {
+  "note": "栅弹 BAR：战列舰七路等向平射",
+  "tris": 44,
+  "size_m_unity_xyz": [
+   0.3,
+   1.0,
+   0.36
+  ],
+  "parts": {
+   "Body": {
+    "tris": 44,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S09_Skip": {
+  "note": "跳点弹 SKIP：主弹后跟三个渐小尾点",
+  "tris": 140,
+  "size_m_unity_xyz": [
+   0.9511,
+   1.0,
+   2.7106
+  ],
+  "parts": {
+   "Body": {
+    "tris": 140,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S10_Petal": {
+  "note": "瓣弹 PETAL：三枚宽扁花瓣横向散开",
+  "tris": 76,
+  "size_m_unity_xyz": [
+   1.0,
+   0.2,
+   1.15
+  ],
+  "parts": {
+   "Body": {
+    "tris": 76,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S11_Tile": {
+  "note": "方块脉冲 TILE：Frame=0.72 s 预告框(琥珀)，Fill=0.14 s 脉冲时补的薄面(玫红)。面朝 ±Y",
+  "tris": 76,
+  "size_m_unity_xyz": [
+   1.0,
+   1.0,
+   0.07
+  ],
+  "parts": {
+   "Fill": {
+    "tris": 12,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   },
+   "Frame": {
+    "tris": 64,
+    "materials": [
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Amber",
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "S12_Ring": {
+  "note": "开口环 RING：危险在环缘，约 80° 缺口(朝下)与中心可穿；钟罩机",
+  "tris": 344,
+  "size_m_unity_xyz": [
+   1.0,
+   0.883,
+   0.1044
+  ],
+  "parts": {
+   "Body": {
+    "tris": 344,
+    "materials": [
+     "HF_Emit_Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Rose"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "U01_Pickup": {
+  "note": "黄绿镂空升级环：两道相交窄菱框，高 72 mm，适配拾取扫掠半径 4 cm；绕 Y(竖轴)自转",
+  "tris": 64,
+  "size_m_unity_xyz": [
+   0.044,
+   0.072,
+   0.044
+  ],
+  "parts": {
+   "Body": {
+    "tris": 64,
+    "materials": [
+     "HF_Emit_Lime"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Lime"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "U02_EnergyDrop": {
+  "note": "拓展: 能量掉落物(手势战役)，青色六棱晶 + 石墨箍，高 26 mm",
+  "tris": 72,
+  "size_m_unity_xyz": [
+   0.0149,
+   0.026,
+   0.0172
+  ],
+  "parts": {
+   "Body": {
+    "tris": 72,
+    "materials": [
+     "HF_Emit_Cyan",
+     "HF_Graphite"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Emit_Cyan",
+   "HF_Graphite"
+  ],
+  "blend": "HF_FX.blend"
+ },
+ "X01_ObservationRoom": {
+  "note": "拓展: 观察窗后的控制室(暖灯+机械臂剪影)。枢轴同 E01；启用时关闭 E05 的 RecessBox",
+  "tris": 632,
+  "size_m_unity_xyz": [
+   1.78,
+   1.02,
+   1.36
+  ],
+  "parts": {
+   "Body": {
+    "tris": 632,
+    "materials": [
+     "HF_Graphite",
+     "HF_Hull",
+     "HF_Emit_Warm",
+     "HF_Emit_Cyan",
+     "HF_Carbon",
+     "HF_Emit_Amber",
+     "HF_Alloy",
+     "HF_Orange"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Carbon",
+   "HF_Emit_Amber",
+   "HF_Emit_Cyan",
+   "HF_Emit_Warm",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X02_ToolCart": {
+  "note": "拓展: 检修工具车 0.6×0.42×0.8",
+  "tris": 1024,
+  "size_m_unity_xyz": [
+   0.6712,
+   0.84,
+   0.421
+  ],
+  "parts": {
+   "Body": {
+    "tris": 1024,
+    "materials": [
+     "HF_Hull",
+     "HF_Bone",
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_Alloy"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X03_PartsCrate": {
+  "note": "拓展: 零件箱 0.52×0.38×0.30，可堆叠",
+  "tris": 432,
+  "size_m_unity_xyz": [
+   0.5813,
+   0.3,
+   0.381
+  ],
+  "parts": {
+   "Body": {
+    "tris": 432,
+    "materials": [
+     "HF_Hull",
+     "HF_Bone",
+     "HF_Graphite",
+     "HF_Orange",
+     "HF_Alloy"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X04_CoolantCanister": {
+  "note": "拓展: 冷却剂罐(骨白+橙箍) 高 0.55，概念图左侧出现过",
+  "tris": 728,
+  "size_m_unity_xyz": [
+   0.2903,
+   0.553,
+   0.25
+  ],
+  "parts": {
+   "Body": {
+    "tris": 728,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange",
+     "HF_Graphite",
+     "HF_Carbon"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Bone",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X05_Workbench": {
+  "note": "拓展: 检修工作台 1.2×0.52，台面放着备用尾舱和机脊",
+  "tris": 2926,
+  "size_m_unity_xyz": [
+   1.2,
+   1.36,
+   0.52
+  ],
+  "parts": {
+   "Body": {
+    "tris": 2926,
+    "materials": [
+     "HF_Bone",
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_Emit_Warm",
+     "HF_Alloy",
+     "HF_Orange",
+     "HF_Carbon",
+     "HF_OrangeDark",
+     "HF_Emit_Engine",
+     "HF_BoneShade"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Engine",
+   "HF_Emit_Warm",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange",
+   "HF_OrangeDark"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X06_DroneRack": {
+  "note": "拓展: 靶机挂架(3 个橙色托环，托环内径 15×9 cm 可放停机的哨兵)",
+  "tris": 880,
+  "size_m_unity_xyz": [
+   0.36,
+   1.8,
+   0.4
+  ],
+  "parts": {
+   "Body": {
+    "tris": 880,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Orange",
+     "HF_Bone",
+     "HF_Emit_Cyan",
+     "HF_Emit_Amber"
+    ]
+   }
+  },
+  "nodes": [
+   "Slot 1",
+   "Slot 2",
+   "Slot 3"
+  ],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_Emit_Amber",
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X07_CableTray": {
+  "note": "拓展: 线缆桥架 22.5° 弧段，枢轴=环心地面，贴墙高 2.42 m",
+  "tris": 272,
+  "size_m_unity_xyz": [
+   1.1549,
+   0.08,
+   0.2206
+  ],
+  "parts": {
+   "Body": {
+    "tris": 272,
+    "materials": [
+     "HF_Graphite",
+     "HF_Carbon",
+     "HF_Orange",
+     "HF_Alloy"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Alloy",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X08_WallLocker": {
+  "note": "拓展: 靠墙储物柜 0.5×0.3×1.84",
+  "tris": 396,
+  "size_m_unity_xyz": [
+   0.5,
+   1.82,
+   0.326
+  ],
+  "parts": {
+   "Body": {
+    "tris": 396,
+    "materials": [
+     "HF_Hull",
+     "HF_Graphite",
+     "HF_Bone",
+     "HF_BoneShade",
+     "HF_Orange",
+     "HF_Carbon"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Graphite",
+   "HF_Hull",
+   "HF_Orange"
+  ],
+  "blend": "HF_Props.blend"
+ },
+ "X10_Satellite": {
+  "note": "轨道防御卫星 翼展 1.54 m。Body 骨白+橙带+青色灯；Wing_L/R 太阳翼(HF_Solar)，枢轴在肩部 x=±0.15，绕本地 X 轴转动。Light=青色灯中心；枢轴=机身中心，灯朝 +Z",
+  "tris": 1012,
+  "size_m_unity_xyz": [
+   1.57,
+   0.595,
+   0.646
+  ],
+  "parts": {
+   "Body": {
+    "tris": 708,
+    "materials": [
+     "HF_Bone",
+     "HF_Orange",
+     "HF_BoneShade",
+     "HF_Graphite",
+     "HF_Carbon",
+     "HF_Emit_Cyan"
+    ]
+   },
+   "Wing_L": {
+    "tris": 152,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Solar"
+    ]
+   },
+   "Wing_R": {
+    "tris": 152,
+    "materials": [
+     "HF_Graphite",
+     "HF_Alloy",
+     "HF_Solar"
+    ]
+   }
+  },
+  "nodes": [
+   "Light"
+  ],
+  "materials": [
+   "HF_Alloy",
+   "HF_Bone",
+   "HF_BoneShade",
+   "HF_Carbon",
+   "HF_Emit_Cyan",
+   "HF_Graphite",
+   "HF_Orange",
+   "HF_Solar"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "X11_WreckPlate": {
+  "note": "撕裂的敌舰外壳碎片 约 1.1 m：弧形梅紫搪瓷板(外侧朝 +Z)，枪铁撕裂边与内肋，断开的暗玫红灯条(Rose)。枢轴=包围盒中心",
+  "tris": 540,
+  "size_m_unity_xyz": [
+   1.1426,
+   0.8531,
+   0.2153
+  ],
+  "parts": {
+   "Body": {
+    "tris": 540,
+    "materials": [
+     "Enamel",
+     "EnamelShadow",
+     "Gunmetal",
+     "EnamelLight",
+     "Rose"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "Enamel",
+   "EnamelLight",
+   "EnamelShadow",
+   "Gunmetal",
+   "Rose"
+  ],
+  "blend": "HF_Sectors.blend"
+ },
+ "X20_UpgradeCard": {
+  "note": "升级卡全息边框 0.10 × 0.13 × 0.004 m：Frame=青色发光细边+四角折角+底部标签(HF_Emit_Cyan)，Back=枪铁暗色底板，正面比边框低 2 mm(文字放在底板前 2 mm 即与边框齐平)。原点=中心，正面朝 +Z",
+  "tris": 184,
+  "size_m_unity_xyz": [
+   0.1,
+   0.13,
+   0.004
+  ],
+  "parts": {
+   "Back": {
+    "tris": 28,
+    "materials": [
+     "Gunmetal"
+    ]
+   },
+   "Frame": {
+    "tris": 156,
+    "materials": [
+     "HF_Emit_Cyan"
+    ]
+   }
+  },
+  "nodes": [],
+  "materials": [
+   "Gunmetal",
+   "HF_Emit_Cyan"
+  ],
+  "blend": "HF_Sectors.blend"
+ }
+}

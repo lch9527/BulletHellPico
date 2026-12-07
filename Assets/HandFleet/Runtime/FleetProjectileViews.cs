@@ -4,9 +4,13 @@ using UnityEngine;
 
 namespace HandFleet
 {
+    // The arcade's soap-bubble look for shots (built by WeaponVfx): glass bolts, graphite missiles, glossy enemy beads.
+    sealed class ShotLook { public Material Rose,RoseHot,Amber,AmberHot,Glass,Graphite; public Mesh Bolt,Missile; }
+
     // Geometry is shared by all instances of a shot. The second submesh is the bright core.
     sealed class FleetProjectileViews
     {
+        readonly ShotLook look;
         readonly Mesh[] shapes;
         readonly Transform[] views;
         readonly MeshFilter[] filters;
@@ -14,9 +18,12 @@ namespace HandFleet
         readonly Material[][] palettes;
         readonly int[] lastPalette;
 
-        public FleetProjectileViews(Transform parent,int capacity,Material rose,Material warning,Material cyan,Material core)
+        public FleetProjectileViews(Transform parent,int capacity,Material rose,Material warning,Material cyan,Material core,ShotLook look=null)
         {
-            palettes=new[]{new[]{rose,core},new[]{warning,rose},new[]{cyan,core}};
+            this.look=look;
+            // Palettes: enemy fire, enemy homing / armed tile, friendly bolt, friendly missile.
+            palettes=look==null?new[]{new[]{rose,core},new[]{warning,rose},new[]{cyan,core},new[]{cyan,core}}
+                :new[]{new[]{look.Rose,look.RoseHot},new[]{look.Amber,look.AmberHot},new[]{look.Glass,look.Glass},new[]{look.Graphite,look.Glass}};
             views=new Transform[capacity];filters=new MeshFilter[capacity];renderers=new MeshRenderer[capacity];
             lastPalette=new int[capacity];
             shapes=new Mesh[Enum.GetValues(typeof(FleetShot)).Length];
@@ -37,13 +44,14 @@ namespace HandFleet
                 var b=bullets[i];var t=views[i];
                 if(t.gameObject.activeSelf!=b.Active)t.gameObject.SetActive(b.Active);
                 if(!b.Active)continue;
-                var style=b.Hostile?b.Style:FleetShot.Bolt;
+                // Everything the player fires is cyan (missiles keep their dart shape); enemy homing darts are amber.
+                var style=b.Hostile||b.Homing?b.Style:FleetShot.Bolt;
                 var size=style==FleetShot.Ring?FleetOrdnance.RingRadius(b.Age):b.Radius;
                 t.localPosition=b.Position;t.localScale=Vector3.one*size;
                 t.localRotation=FleetOrdnance.Facing(b.Velocity);
-                int palette=!b.Hostile?2:style==FleetShot.Tile&&b.Age<FleetOrdnance.TileDelay?1:0;
+                int palette=!b.Hostile?(b.Homing?3:2):b.Homing||style==FleetShot.Tile&&b.Age<FleetOrdnance.TileDelay?1:0;
                 if(lastPalette[i]!=palette){renderers[i].sharedMaterials=palettes[palette];lastPalette[i]=palette;}
-                var mesh=shapes[(int)style];if(filters[i].sharedMesh!=mesh)filters[i].sharedMesh=mesh;
+                var mesh=look!=null&&!b.Hostile?(b.Homing?look.Missile:look.Bolt):shapes[(int)style];if(filters[i].sharedMesh!=mesh)filters[i].sharedMesh=mesh;
             }
         }
         public void Dispose(){foreach(var mesh in shapes)UnityEngine.Object.Destroy(mesh);}
@@ -71,7 +79,7 @@ namespace HandFleet
                     t.Add(start);t.Add(q);t.Add(p);t.Add(start+1);t.Add(p);t.Add(q);
                 }
             }
-            void Axial(float back,float front,float width,float height,int sides=8,int sub=0)
+            void Axial(float back,float front,float width,float height,int sides=12,int sub=0)
             {Lens(Vector3.forward*back,Vector3.forward*front,width,height,.55f,sides,sub);}
             void Outline(bool square)
             {
@@ -105,7 +113,7 @@ namespace HandFleet
                         for(int i=1;i<=3;i++){float z=-1.15f*i;Axial(z-.24f,z+.24f,.45f/i,.45f/i);}
                         Axial(-.95f,1,.72f,.72f,8,1);break;
                     case FleetShot.Dart: Axial(-3.6f,.7f,.7f,.7f,5);Axial(-.7f,1.05f,.45f,.45f,5,1);break;
-                    case FleetShot.Bead: Axial(-.85f,.85f,.95f,.95f);Axial(.25f,.96f,.52f,.52f,8,1);break;
+                    case FleetShot.Bead: Axial(-.85f,.85f,.95f,.95f);Axial(.25f,.96f,.52f,.52f,12,1);break;
                     default: Axial(-2.1f,.45f,.66f,.66f);Axial(-.7f,1,.85f,.85f,10,1);break;
                 }
                 var mesh=new Mesh{name=style.ToString()};mesh.SetVertices(vertices);mesh.subMeshCount=2;

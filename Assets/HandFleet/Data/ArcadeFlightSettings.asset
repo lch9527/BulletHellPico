@@ -56,7 +56,26 @@ MonoBehaviour:
   FinOpening: 12
   GestureCampaign: 0
   ArcadeWaves: 8
-  UpgradeKills: 12
+  StartShields: 0
+  MaxShields: 3
+  ShardKills: 4
+  RepairKills: 15
+  TrackingGrace: 0.3
+  GripPalmDepth: 0.055
+  GripForward: 0.02
+  LaunchRest: 0.022
+  CarryDepth: 0.03
+  CarryForward: 0.03
+  PalmUpDot: 0.5
+  OpenCurl: 0.35
+  LaunchDwell: 0.12
+  LaunchSeconds: 0.8
+  HideHandsInFlight: 0
+  AimConeAngle: 1.5
+  MissileSpeed: 3.5
+  MissileTurnRate: 300
+  MissileDamage: 3
+  MissileSeekAngle: 60
   ArcadeFireInterval: 0.1
   ResumeGrace: 0.75
   HoldPositionLag: 0

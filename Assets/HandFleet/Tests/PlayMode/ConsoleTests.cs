@@ -64,9 +64,29 @@ namespace HandFleet.Tests
             Assert.IsTrue(deck.Find("Launch cue").gameObject.activeInHierarchy);
             var drawer=console.Find("Settings drawer");
             Assert.IsFalse(drawer.gameObject.activeSelf);
+            // Parked: the hangar is open, one row per upgrade track: name, three level pips, what the next level does, one action plate.
+            var hangar=console.Find("Hangar");
+            Assert.IsTrue(hangar.gameObject.activeInHierarchy);
+            var upgrades=hangar.GetComponentsInChildren<FleetControl>();
+            Assert.AreEqual(FleetHangar.Tracks,upgrades.Length);
+            int inUse=0;
+            foreach(var key in upgrades)
+            {
+                var texts=key.GetComponentsInChildren<TextMesh>(true);
+                Assert.IsNotEmpty(System.Array.Find(texts,t=>t.name=="Effect").text);
+                StringAssert.IsMatch("^(BUY|NEED|USE|MAX)",System.Array.Find(texts,t=>t.name=="Action").text);
+                Assert.AreEqual(FleetHangar.MaxLevel,System.Array.FindAll(key.GetComponentsInChildren<Transform>(true),t=>t.name.StartsWith("Level pip")).Length);
+                var outline=key.GetComponentsInChildren<LineRenderer>(true);if(outline.Length>0&&outline[0].gameObject.activeSelf)inUse++;
+                Assert.IsFalse(key.GetComponent<Collider>().bounds.Intersects(upgrades[0]==key?upgrades[1].GetComponent<Collider>().bounds:upgrades[0].GetComponent<Collider>().bounds));
+            }
+            Assert.AreEqual(1,inUse,"Exactly one main gun is marked IN USE.");
+            var ship=console.Find("Ship status");Assert.IsTrue(ship.gameObject.activeInHierarchy);
+            StringAssert.Contains("MAIN GUN",ship.GetComponentsInChildren<TextMesh>()[1].text);
+            StringAssert.StartsWith("SHARDS ",hangar.Find("Shard total").GetComponent<TextMesh>().text);
             var settings=deck.Find("SETTINGS").GetComponent<FleetControl>();
             settings.Press();
             Assert.IsTrue(drawer.gameObject.activeInHierarchy);
+            Assert.IsFalse(hangar.gameObject.activeSelf,"Settings take the hangar's place.");
             Assert.IsFalse(deck.Find("Launch cue").gameObject.activeSelf);
             Assert.IsNotNull(drawer.GetComponentInChildren<FleetSlider>());
             var quit=deck.Find("MAIN MENU").GetComponent<FleetControl>();
@@ -75,6 +95,7 @@ namespace HandFleet.Tests
             yield return new WaitForSecondsRealtime(.45f);
             settings.Press();
             Assert.IsFalse(drawer.gameObject.activeSelf);
+            Assert.IsTrue(hangar.gameObject.activeSelf);
             Assert.IsTrue(deck.Find("Launch cue").gameObject.activeInHierarchy);
         }
     }

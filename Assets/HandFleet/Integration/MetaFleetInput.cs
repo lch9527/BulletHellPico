@@ -35,7 +35,10 @@ namespace HandFleet.Integration
         FleetHand Sample(int index)
         {
             var side=index==0?Handedness.Left:Handedness.Right;
-            if(systemHands.Any(h=>h&&h.GetHand()==(index==0?OVRPlugin.Hand.HandLeft:OVRPlugin.Hand.HandRight)&&h.IsSystemGestureInProgress))return default;
+            // A palm turned towards the face puts the hand in the system-gesture pose. The hand is still tracked, so it
+            // keeps flying the ship; reporting it lost froze the flight for as long as the palm faced the player. Only
+            // its pinch is ignored, because that pinch belongs to the system menu.
+            bool system=systemHands.Any(s=>s&&s.GetHand()==(index==0?OVRPlugin.Hand.HandLeft:OVRPlugin.Hand.HandRight)&&s.IsSystemGestureInProgress);
             var h=hands.FirstOrDefault(x=>x&&x.isActiveAndEnabled&&x.Handedness==side&&x.IsConnected&&x.IsTrackedDataValid);
             if(!h || !h.GetRootPose(out var wrist) || !h.GetJointPose(HandJointId.HandMiddle1,out var middle) ||
                 !h.GetJointPose(HandJointId.HandIndex1,out var knuckle) || !h.GetJointPose(HandJointId.HandPinky1,out var pinky)) return default;
@@ -46,7 +49,10 @@ namespace HandFleet.Integration
             var rotation=Quaternion.LookRotation(forward,across);
             var result=new FleetHand{Valid=true,Palm=new Pose(arena.InverseTransformPoint(Vector3.Lerp(wrist.position,middle.position,.6f)),Quaternion.Inverse(arena.rotation)*rotation),Forward=arena.InverseTransformDirection(forward),Normal=arena.InverseTransformDirection(normal)};
             if(h.GetJointPose(HandJointId.HandIndexTip,out var tip)&&h.GetJointPose(HandJointId.HandThumbTip,out var thumb))
-                result.Pinching=Vector3.Distance(tip.position,thumb.position)/Mathf.Max(.1f,h.Scale)<.025f;
+            {
+                result.Pinching=!system&&Vector3.Distance(tip.position,thumb.position)/Mathf.Max(.1f,h.Scale)<.025f;
+                result.Tip=arena.InverseTransformPoint(tip.position); result.PinchPoint=arena.InverseTransformPoint((tip.position+thumb.position)*.5f); result.HasTip=true;
+            }
             for(int f=0;f<5;f++)
             {
                 var finger=f==4?HandFinger.Thumb:(HandFinger)(f+1);
@@ -73,7 +79,9 @@ namespace HandFleet.Integration
             }
             if(keys!=null){if(keys.digit1Key.wasPressedThisFrame)mode=FleetMode.Attack;if(keys.digit2Key.wasPressedThisFrame)mode=FleetMode.Defense;if(keys.digit3Key.wasPressedThisFrame)mode=FleetMode.Ultimate;}
             var rotation=Quaternion.Euler(pitch,yaw,0);
-            var left=new FleetHand{Valid=Focused,Palm=new Pose(position-Vector3.right*.03f,rotation),Forward=rotation*Vector3.forward,Normal=rotation*Vector3.right,ConfidentFingers=31};
+            // Palms face each other (classic fusion assumes it); the arcade ship takes its up from the palm, so the
+            // dominant (right) palm faces up to keep the desktop preview ship upright.
+            var left=new FleetHand{Valid=Focused,Palm=new Pose(position-Vector3.right*.03f,rotation),Forward=rotation*Vector3.forward,Normal=rotation*Vector3.down,ConfidentFingers=31};
             var right=left; right.Palm.position=position+Vector3.right*.03f; right.Normal=-left.Normal;
             return new FleetInput{Timestamp=Time.unscaledTimeAsDouble,DesktopMode=mode,HeadPosition=Vector3.back,Focused=Focused,Left=left,Right=right,LaserPressed=keys!=null&&keys.bKey.wasPressedThisFrame,ToggleAssist=keys!=null&&keys.fKey.wasPressedThisFrame};
         }

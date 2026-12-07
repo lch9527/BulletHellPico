@@ -40,14 +40,17 @@ namespace HandFleet.Tests
                 input.Time+=.02;run.Tick(input.Read(),.02f);
                 // A deterministic perfect player removes each spawned target, and the boss once it is the last wave.
                 for(int i=0;i<run.Enemies.Length;i++)if(run.Enemies[i].Active&&(run.Enemies[i].Family!=EnemyFamily.Gatekeeper||run.Enemies[i].State!=EnemyState.Arriving))run.DamageEnemy(i,100000,false);
+                // ...and takes the first card whenever the ship has set down on a supply dock (the hand rests over the pad).
+                if(run.Docked)run.ChooseDock(0);
             }
             Assert.IsTrue(run.Won);Assert.Greater(run.Score,0);
             if(entry.Settings.EndlessAfterBoss){Assert.AreEqual(RunState.Running,run.State);Assert.IsTrue(run.Endless);Assert.AreEqual(entry.Settings.ArcadeWaves+2,run.Wave);}
             else Assert.AreEqual(RunState.Results,run.State);
-            // Endless runs end when the ship is hit.
-            for(int n=0;n<20&&run.State==RunState.Running;n++){run.Emit(true,7,run.Motor.Position+Vector3.forward*.05f,Vector3.back*2,.01f,1);input.Time+=.02;run.Tick(input.Read(),.02f);}
-            Assert.AreEqual(RunState.Results,run.State);Assert.IsTrue(run.Won);
-            run.Start(input.Read());Assert.AreEqual(0,run.ActiveBullets);Assert.AreEqual(0,run.ActiveEnemies);Assert.AreEqual(0,run.Clock);Assert.AreEqual(1,run.Shields);Assert.AreEqual(0,run.Score);Assert.AreEqual(0,run.Wave);Assert.AreEqual(0,run.WeaponLevel);
+            // Endless runs end when the hull is gone: one pip per hit, with a moment of invulnerability after each.
+            Assert.GreaterOrEqual(run.ShardsCollected,FleetHangar.BossShards,"The boss pays a shard bonus.");
+            for(int n=0;n<1000&&run.State==RunState.Running;n++){if(run.Docked)run.ChooseDock(0);run.Emit(true,7,run.Motor.Position+Vector3.forward*.05f,Vector3.back*2,.01f,1);input.Time+=.02;run.Tick(input.Read(),.02f);}
+            Assert.AreEqual(RunState.Results,run.State);Assert.IsTrue(run.Won);Assert.AreEqual(0,run.Shields);
+            run.Start(input.Read());Assert.AreEqual(0,run.ActiveBullets);Assert.AreEqual(0,run.ActiveEnemies);Assert.AreEqual(0,run.Clock);Assert.AreEqual(entry.Settings.StartShields,run.Shields);Assert.AreEqual(0,run.Score);Assert.AreEqual(0,run.Wave);Assert.AreEqual(0,run.WeaponLevel);Assert.AreEqual(0,run.ShardsCollected);
         }
         [UnityTest]public IEnumerator HeavyEngineFollowsNearestHullAndStopsWhenItLeaves()
         {
@@ -81,7 +84,8 @@ namespace HandFleet.Tests
             Assert.IsTrue(run.Start(input.Read()));
             var effects=entry.GetComponentInChildren<FleetEffects>();
             effects.Present(run,false,1);
-            run.Hit();
+            // Wait out the take-off and any shield layer, hitting whenever the ship can be hit: the last hit is the core's.
+            for(int n=0;n<4000&&run.State==RunState.Running;n++){if(run.Clock>=run.InvulnerableUntil)run.Hit();else{input.Time+=.02;run.Tick(input.Read(),.02f);}}
             Assert.AreEqual(RunState.Results,run.State);
             effects.Present(run,false,1);
             var voices=effects.GetComponentsInChildren<AudioSource>();
@@ -96,10 +100,14 @@ namespace HandFleet.Tests
             yield return SceneManager.LoadSceneAsync("HandFleet");yield return null;yield return null;
             var entry=Object.FindFirstObjectByType<HandFleetEntry>();var fake=new FakeInput();var run=new HandFleetRun(entry.Settings,entry.Mission);var input=fake.Read();run.Start(input);
             run.Emit(true,1,Vector3.forward,Vector3.back,.01f,1);
-            input.Right.Valid=false;run.Tick(input,.02f);Assert.AreEqual(RunState.TrackingHold,run.State);Assert.IsFalse(run.RecoveryChoiceRequired);
-            var bullet=run.Bullets[0].Position;for(int i=0;i<100;i++){input.Timestamp+=.02;run.Tick(input,.02f);}Assert.AreEqual(0,run.Clock);Assert.AreEqual(bullet,run.Bullets[0].Position);
+            // A short dropout is ridden out (Settings.TrackingGrace); a hand that stays away freezes the world.
+            input.Right.Valid=false;
+            for(int i=0;i<100&&run.State!=RunState.TrackingHold;i++){input.Timestamp+=.02;run.Tick(input,.02f);}
+            Assert.AreEqual(RunState.TrackingHold,run.State);Assert.IsFalse(run.RecoveryChoiceRequired);
+            Assert.LessOrEqual(run.Clock,entry.Settings.TrackingGrace+.001f);
+            float clock=run.Clock;var bullet=run.Bullets[0].Position;for(int i=0;i<100;i++){input.Timestamp+=.02;run.Tick(input,.02f);}Assert.AreEqual(clock,run.Clock);Assert.AreEqual(bullet,run.Bullets[0].Position);
             input.Right.Valid=true;for(int i=0;i<12;i++){input.Timestamp+=.02;run.Tick(input,.02f);}
-            Assert.AreEqual(RunState.Running,run.State);Assert.AreEqual(1,run.Shields);Assert.Greater(run.InvulnerableUntil,run.Clock);
+            Assert.AreEqual(RunState.Running,run.State);Assert.AreEqual(entry.Settings.StartShields,run.Shields);Assert.Greater(run.InvulnerableUntil,run.Clock);
         }
     }
 }

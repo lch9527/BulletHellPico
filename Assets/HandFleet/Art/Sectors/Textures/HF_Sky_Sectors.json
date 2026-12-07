@@ -1,0 +1,71 @@
+{
+ "convention": "equirectangular, image centre = forward (Unity +Z / Blender +Y); azimuth in degrees from forward toward right (+X), elevation in degrees above the horizon. A directional light that shines FROM (az, el) has Unity euler rotation (x = el, y = 180 + az, z = 0).",
+ "skies": {
+  "Orbit": {
+   "file": "HF_Sky_Orbit.png",
+   "resolution": [
+    4096,
+    2048
+   ],
+   "name": "Low orbit",
+   "sun_azimuth_deg": -62,
+   "sun_elevation_deg": 9,
+   "light_color": "#FFD6A8",
+   "light_intensity": 1.15,
+   "ambient_color": "#22384A",
+   "fog_tint": "#2C5266",
+   "notes": "Planet centre az 0 / el -52, angular radius 49 deg: limb top at el -3 straight ahead. Sunrise front-left just above the limb, night side with city lights and aurora to the right.",
+   "unity_light_euler": [
+    9,
+    118,
+    0
+   ]
+  },
+  "Lunar": {
+   "file": "HF_Sky_Lunar.png",
+   "resolution": [
+    4096,
+    2048
+   ],
+   "name": "Lunar belt",
+   "sun_azimuth_deg": 46,
+   "sun_elevation_deg": 13,
+   "light_color": "#FFF1DE",
+   "light_intensity": 1.3,
+   "ambient_color": "#262A33",
+   "fog_tint": "#3A3530",
+   "notes": "Moon centre az -40 / el 8, angular radius 27 deg, lit from the right. Earth az 27 / el 21, radius 2.6 deg. Dust haze around the sun; small rock silhouettes at the sides and behind.",
+   "unity_light_euler": [
+    13,
+    226,
+    0
+   ]
+  },
+  "Rift": {
+   "file": "HF_Sky_Rift.png",
+   "resolution": [
+    4096,
+    2048
+   ],
+   "name": "The rift",
+   "sun_azimuth_deg": 58,
+   "sun_elevation_deg": 42,
+   "light_color": "#DCD8FF",
+   "light_intensity": 0.85,
+   "ambient_color": "#2A1838",
+   "fog_tint": "#4A1E52",
+   "rim_light": {
+    "azimuth_deg": 0,
+    "elevation_deg": 17,
+    "color": "#FF8CC6",
+    "intensity": 0.6
+   },
+   "notes": "Key = cold distant star upper right. The rift (az 0, el 7.5-26.5) is a pink back/rim light behind the enemies; keep it weaker than the key so ship fronts stay readable.",
+   "unity_light_euler": [
+    42,
+    238,
+    0
+   ]
+  }
+ }
+}

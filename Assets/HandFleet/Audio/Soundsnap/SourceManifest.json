@@ -1,0 +1,279 @@
+{
+  "license": "Soundsnap Pro+ licence (the project owner's account). Raw files: E:/Assets/SFX.",
+  "rules": "mono, 32000 Hz, PCM16",
+  "clips": [
+    {
+      "clip": "Gun_1.wav",
+      "seconds": 0.17,
+      "peak": 0.278,
+      "source": "Soundsnap 339762: 339762-Space_weapon_-laser_gun_-firing_shot.wav",
+      "page": "https://www.soundsnap.com/node/339762",
+      "processing": "first 0.17 s, 140 Hz - 4.5 kHz, 20 dB decay per 0.11 s, variants RMS-matched, peak 0.42"
+    },
+    {
+      "clip": "Gun_2.wav",
+      "seconds": 0.17,
+      "peak": 0.346,
+      "source": "Soundsnap 339773: 339773-Space_weapon_-laser_gun_-laser_shot_2.wav",
+      "page": "https://www.soundsnap.com/node/339773",
+      "processing": "first 0.17 s, 140 Hz - 4.5 kHz, 20 dB decay per 0.11 s, variants RMS-matched, peak 0.42"
+    },
+    {
+      "clip": "Gun_3.wav",
+      "seconds": 0.17,
+      "peak": 0.42,
+      "source": "Soundsnap 339774: 339774-Space_weapon_-laser_gun_-laser_shot_3.wav",
+      "page": "https://www.soundsnap.com/node/339774",
+      "processing": "first 0.17 s, 140 Hz - 4.5 kHz, 20 dB decay per 0.11 s, variants RMS-matched, peak 0.42"
+    },
+    {
+      "clip": "Gun_4.wav",
+      "seconds": 0.17,
+      "peak": 0.374,
+      "source": "Soundsnap 339775: 339775-Space_weapon_-laser_gun_-laser_shot_4.wav",
+      "page": "https://www.soundsnap.com/node/339775",
+      "processing": "first 0.17 s, 140 Hz - 4.5 kHz, 20 dB decay per 0.11 s, variants RMS-matched, peak 0.42"
+    },
+    {
+      "clip": "BeamLoop.wav",
+      "seconds": 2.4,
+      "peak": 0.6,
+      "source": "Soundsnap 317115: 317115-Energy-Beam-Charging-Flying-Loop-1.wav",
+      "page": "https://www.soundsnap.com/node/317115",
+      "processing": "steadiest 2.4 s, 60 Hz - 9 kHz, 0.3 s equal-power loop cross-fade"
+    },
+    {
+      "clip": "Missile_1.wav",
+      "seconds": 0.9,
+      "peak": 0.6,
+      "source": "Soundsnap 1212243: 1212243.audio-GUNArtl-Mecha_Missile_Launch_2-RogueWaves-AnimeStudio.wav",
+      "page": "https://www.soundsnap.com/node/1212243",
+      "processing": "first 0.9 s"
+    },
+    {
+      "clip": "Missile_2.wav",
+      "seconds": 0.9,
+      "peak": 0.6,
+      "source": "Soundsnap 1212244: 1212244.audio-GUNArtl-Mecha_Missile_Launch_3-RogueWaves-AnimeStudio.wav",
+      "page": "https://www.soundsnap.com/node/1212244",
+      "processing": "first 0.9 s"
+    },
+    {
+      "clip": "Nova.wav",
+      "seconds": 2.366,
+      "peak": 0.6,
+      "source": "Soundsnap 1152999: 1152999.audio-Space_Anime-Weapon-Explosion-Energy_Blast-VADI.wav",
+      "page": "https://www.soundsnap.com/node/1152999",
+      "processing": "first 2.4 s"
+    },
+    {
+      "clip": "Roll.wav",
+      "seconds": 0.7,
+      "peak": 0.6,
+      "source": "Soundsnap 1212012: 1212012.audio-DSGNWhsh-Scifi_Whoosh_Short_EMI-RogueWaves-EnergySwords-19.wav",
+      "page": "https://www.soundsnap.com/node/1212012",
+      "processing": "first 0.7 s"
+    },
+    {
+      "clip": "Warp.wav",
+      "seconds": 0.977,
+      "peak": 0.6,
+      "source": "Soundsnap 444345: 444345-Whoosh_Scifi_Quick_Sound_Design.wav",
+      "page": "https://www.soundsnap.com/node/444345",
+      "processing": "first 1.4 s"
+    },
+    {
+      "clip": "SquadDown.wav",
+      "seconds": 0.614,
+      "peak": 0.6,
+      "source": "Soundsnap 492445: 492445-dressed-up-8bit-power-up-01.wav",
+      "page": "https://www.soundsnap.com/node/492445",
+      "processing": "first 0.7 s, low-pass 9 kHz"
+    },
+    {
+      "clip": "Points_1.wav",
+      "seconds": 0.3,
+      "peak": 0.338,
+      "source": "Soundsnap 497569: 497569-Mobile-Game-Pick-Up-Ceramic-Point-Pickup-1.wav",
+      "page": "https://www.soundsnap.com/node/497569",
+      "processing": "first 0.3 s, low-pass 8 kHz"
+    },
+    {
+      "clip": "Points_2.wav",
+      "seconds": 0.3,
+      "peak": 0.5,
+      "source": "Soundsnap 497570: 497570-Mobile-Game-Pick-Up-Ceramic-Point-Pickup-2.wav",
+      "page": "https://www.soundsnap.com/node/497570",
+      "processing": "first 0.3 s, low-pass 8 kHz"
+    },
+    {
+      "clip": "Deflect_1.wav",
+      "seconds": 0.45,
+      "peak": 0.6,
+      "source": "Soundsnap 299241: 299241-Bullet_Ricochet_-Fast_Metallic_Bounce_-01_-002814-.wav",
+      "page": "https://www.soundsnap.com/node/299241",
+      "processing": "first 0.45 s, 200 Hz - 9 kHz"
+    },
+    {
+      "clip": "Deflect_2.wav",
+      "seconds": 0.45,
+      "peak": 0.6,
+      "source": "Soundsnap 299243: 299243-Bullet_Ricochet_-Fast_Metallic_Bounce_-06_-002819-.wav",
+      "page": "https://www.soundsnap.com/node/299243",
+      "processing": "first 0.45 s, 200 Hz - 9 kHz"
+    },
+    {
+      "clip": "PartDamaged_1.wav",
+      "seconds": 0.6,
+      "peak": 0.6,
+      "source": "Soundsnap 306154: 306154-Metal-Impact-Debris.wav",
+      "page": "https://www.soundsnap.com/node/306154",
+      "processing": "first 0.6 s, low-pass 9 kHz"
+    },
+    {
+      "clip": "PartDamaged_2.wav",
+      "seconds": 0.6,
+      "peak": 0.6,
+      "source": "Soundsnap 338239: 338239-Metal_-debris_-impact_-short_medium_2.wav",
+      "page": "https://www.soundsnap.com/node/338239",
+      "processing": "first 0.6 s, low-pass 9 kHz"
+    },
+    {
+      "clip": "PartDown.wav",
+      "seconds": 1.224,
+      "peak": 0.6,
+      "source": "Soundsnap 480997: 480997-Heavy_Gritty_Sci-Fi_Explosion_5.wav",
+      "page": "https://www.soundsnap.com/node/480997",
+      "processing": "first 1.3 s"
+    },
+    {
+      "clip": "PartDownHeavy.wav",
+      "seconds": 0.864,
+      "peak": 0.6,
+      "source": "Soundsnap 528519: 528519-EXPLDsgn-Explosion_Against_Tank_Armor_01-JATH-SSNP.wav",
+      "page": "https://www.soundsnap.com/node/528519",
+      "processing": "first 1.4 s"
+    },
+    {
+      "clip": "BossPhase.wav",
+      "seconds": 1.817,
+      "peak": 0.6,
+      "source": "Soundsnap 1160832: 1160832.audio-DSGNBoom-Sci_Fi-Tech-Explosion_01-344_Audio-Illumination_Designed_Vol_3.wav",
+      "page": "https://www.soundsnap.com/node/1160832",
+      "processing": "first 2.2 s"
+    },
+    {
+      "clip": "SectorWarp.wav",
+      "seconds": 4.0,
+      "peak": 0.6,
+      "source": "Soundsnap 188256: 188256-passby-SpaceShip-Medium-15.wav",
+      "page": "https://www.soundsnap.com/node/188256",
+      "processing": "first 4 s"
+    },
+    {
+      "clip": "WarpArrive.wav",
+      "seconds": 1.514,
+      "peak": 0.6,
+      "source": "Soundsnap 307522: 307522-PM-FN-Spawns-Portals-Teleports-24.wav",
+      "page": "https://www.soundsnap.com/node/307522",
+      "processing": "first 1.8 s"
+    },
+    {
+      "clip": "DockOpen.wav",
+      "seconds": 1.668,
+      "peak": 0.6,
+      "source": "Soundsnap 528495: 528495-SCIDoor-Heavy_Doors_Open_01-JATH-RDSN.wav",
+      "page": "https://www.soundsnap.com/node/528495",
+      "processing": "first 2.2 s"
+    },
+    {
+      "clip": "DockClose.wav",
+      "seconds": 1.13,
+      "peak": 0.6,
+      "source": "Soundsnap 1237182: 1237182.audio-ROBTMvmt-SoundMorph-Toyed_-Scifi_Servo_Robot_Large_Stretch_04.wav",
+      "page": "https://www.soundsnap.com/node/1237182",
+      "processing": "first 1.2 s"
+    },
+    {
+      "clip": "DockLock.wav",
+      "seconds": 0.312,
+      "peak": 0.6,
+      "source": "Soundsnap 249526: 249526-Metal_Clip_Lock_2.wav",
+      "page": "https://www.soundsnap.com/node/249526",
+      "processing": "first 0.5 s"
+    },
+    {
+      "clip": "DockPick.wav",
+      "seconds": 1.022,
+      "peak": 0.6,
+      "source": "Soundsnap 420758: 420758-Card-Game-Upgrades-Shield-PowerUp-01.wav",
+      "page": "https://www.soundsnap.com/node/420758",
+      "processing": "first 1.4 s"
+    },
+    {
+      "clip": "DockConfirm.wav",
+      "seconds": 0.8,
+      "peak": 0.6,
+      "source": "Soundsnap 456422: 456422-DSGN_Arcade_interface_3.wav",
+      "page": "https://www.soundsnap.com/node/456422",
+      "processing": "first 0.8 s"
+    },
+    {
+      "clip": "BossCharge.wav",
+      "seconds": 1.08,
+      "peak": 0.6,
+      "source": "Soundsnap 385644: 385644-LASER_CANNON_CHARGE-644D36FF.wav",
+      "page": "https://www.soundsnap.com/node/385644",
+      "processing": "the 1 s before its loudest point, faded in"
+    },
+    {
+      "clip": "BossBeam.wav",
+      "seconds": 1.415,
+      "peak": 0.6,
+      "source": "Soundsnap 1145774: 1145774.audio-Designed_Anime_Heavy_Whistle_Beam.wav",
+      "page": "https://www.soundsnap.com/node/1145774",
+      "processing": "first 1.7 s"
+    },
+    {
+      "clip": "BossTurret.wav",
+      "seconds": 0.4,
+      "peak": 0.6,
+      "source": "Soundsnap 512833: 512833-Alien-Game-Weapon-Plasma-Cannon-Fire-1-Gun-Shot-Only.wav",
+      "page": "https://www.soundsnap.com/node/512833",
+      "processing": "first 0.4 s, fast decay for bursts"
+    },
+    {
+      "clip": "CardHover.wav",
+      "seconds": 0.09,
+      "peak": 0.6,
+      "source": "Soundsnap 481035: 481035-Mechanical_Sci-Fi_Interface_Hover_2.wav",
+      "page": "https://www.soundsnap.com/node/481035",
+      "processing": "first 0.2 s"
+    },
+    {
+      "clip": "RadioOpen.wav",
+      "seconds": 0.24,
+      "peak": 0.6,
+      "source": "Soundsnap 535301: 535301-Bluezone-BC0266-radio-beep-007-01.wav",
+      "page": "https://www.soundsnap.com/node/535301",
+      "processing": "first 0.3 s"
+    },
+    {
+      "clip": "RadioClose.wav",
+      "seconds": 0.5,
+      "peak": 0.6,
+      "source": "Soundsnap 535308: 535308-Bluezone-BC0266-radio-beep-noise-004.wav",
+      "page": "https://www.soundsnap.com/node/535308",
+      "processing": "first 0.5 s"
+    },
+    {
+      "clip": "LowShield.wav",
+      "seconds": 1.6,
+      "peak": 0.6,
+      "source": "Soundsnap 480982: 480982-Soft_Sci-Fi_Alarm_Loop_1.wav",
+      "page": "https://www.soundsnap.com/node/480982",
+      "processing": "first 1.6 s"
+    }
+  ],
+  "missing": []
+}

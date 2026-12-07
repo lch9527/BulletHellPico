@@ -2,7 +2,7 @@ using UnityEngine;
 namespace HandFleet
 {
     // Values index the serialized sound library. Append new cues after the existing entries.
-    public enum FleetCue { Start, Charge, EnemyShot, PlayerShot, Hit, EnemyHit, Kill, Pickup, Laser, LaserReady, Fusion, Wave, Victory, Defeat, Resume, Tracking, NearMiss, BossPhase, ShieldBreak, Absorb, WarpArrival, TilePulse, CarrierLaunch }
+    public enum FleetCue { Start, Charge, EnemyShot, PlayerShot, Hit, EnemyHit, Kill, Pickup, Laser, LaserReady, Fusion, Wave, Victory, Defeat, Resume, Tracking, NearMiss, BossPhase, ShieldBreak, Absorb, WarpArrival, TilePulse, CarrierLaunch, Fizzle, SquadDown, Nova, Roll, SectorWarp, Deflect, PartDown, Points, PartDamaged, Missile, DockOpen, DockLock, DockPick, DockClose }
     public readonly struct FleetCombatEvent
     {
         public readonly FleetCue Kind;

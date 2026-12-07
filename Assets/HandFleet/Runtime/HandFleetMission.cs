@@ -11,6 +11,7 @@ namespace HandFleet
         public Vector3 Position, EntryOffset=Vector3.up*.6f, PathAxis=Vector3.right;
         public float PathAmplitude, PathSpeed=.6f;
         public int Group;
+        public EnemyVariant Variant;
     }
     [Serializable] public sealed class FleetStage
     {

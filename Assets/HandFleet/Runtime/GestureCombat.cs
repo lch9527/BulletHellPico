@@ -97,11 +97,13 @@ namespace HandFleet
         void StepNewEnemy(int index,float dt)
         {
             var e=Enemies[index];var p=Pattern(e.Family);e.Previous=e.Position;e.Age+=dt;e.Timer-=dt;
+            // Boss parts ride their mounts on the moving hull from the moment they appear.
+            if(IsBossPart(e.Family)){StepBossPart(index,ref e,dt);if(State!=RunState.Results)Enemies[index]=e;return;}
             if(e.State==EnemyState.Arriving)
             {e.Position=Vector3.Lerp(e.Entry,e.Home,Mathf.SmoothStep(0,1,1-e.Timer));if(e.Timer<=0){e.State=EnemyState.Recovering;e.Timer=ArcadeRules?Settings.ArrivalGrace:1;}Enemies[index]=e;return;}
             if(e.Family==EnemyFamily.Follower)
             {
-                if(StepSuicideDrone(ref e,dt)){Enemies[index]=e;return;}
+                if(StepSuicideDrone(ref e,dt)){if(State!=RunState.Results)Enemies[index]=e;return;}
                 if(FleetCollision.Sweep(e.Previous,e.Position,EnemyRadius(e),Motor.Previous,Motor.Position,Settings.CoreRadius)){Hit();if(State==RunState.Results)return;e.Active=false;Cue(FleetCue.Kill,e.Position,e.Id);}
                 Enemies[index]=e;return;
             }
@@ -136,8 +138,13 @@ namespace HandFleet
                 if(e.Timer<=0&&toShip.sqrMagnitude<.36f)Cue(FleetCue.NearMiss,e.Position,e.Id);
                 e.Timer=Settings.FollowerLockLoss;
             }
+            // Arcade: a drone that reaches its fuse range of the ship detonates against it (the shield takes it like any hit).
+            if(ArcadeRules&&toShip.sqrMagnitude<=FollowerFuse*FollowerFuse)
+            {e.Active=false;Hit(e.Position,e.Velocity);if(State==RunState.Results)return true;Cue(FleetCue.Kill,e.Position,e.Id,.6f);return true;}
             bool missed=e.Velocity.sqrMagnitude>.0025f&&toShip.sqrMagnitude>1e-8f&&Vector3.Angle(e.Velocity,toShip)>=Settings.FollowerMissAngle;
-            if(missed||(ArcadeRules&&!InView(e.Position))){e.Active=false;Cue(FleetCue.Kill,e.Position,e.Id);return true;}
+            // A miss (or leaving the arena around the player) fizzles out: no kill cue, no score. Drones may come closer than
+            // the play window's near plane: that plane is behind the ship, and cutting them there blew them up short of it.
+            if(missed||(ArcadeRules&&DroneOutOfBounds(e.Position))){e.Active=false;Cue(FleetCue.Fizzle,e.Position,e.Id);return true;}
             if(e.Timer<=0&&toShip.sqrMagnitude>1e-8f)
             {
                 var want=toShip.normalized;float speed=e.Velocity.magnitude;
@@ -161,14 +168,43 @@ namespace HandFleet
             Cue(FleetCue.CarrierLaunch,carrier.Position,carrier.Id,family:carrier.Family);
             return true;
         }
+        // Enemy shot variants (EnemyVariant): speed and size multipliers, a shape of their own, homing steering, lead aim.
+        float ShotSpeed(EnemyVariant v)=>v switch { EnemyVariant.Fast=>Settings.FastShotSpeed, EnemyVariant.Slow=>Settings.SlowShotSpeed, EnemyVariant.Homing=>Settings.HomingShotSpeed, _=>1 };
+        float ShotSize(EnemyVariant v)=>v switch { EnemyVariant.Fast=>Settings.FastShotSize, EnemyVariant.Slow=>Settings.SlowShotSize, _=>1 };
+        public static FleetShot ShotStyle(EnemyVariant v,FleetShot style)=>v switch { EnemyVariant.Fast=>FleetShot.Sliver, EnemyVariant.Slow=>FleetShot.Bead, EnemyVariant.Homing=>FleetShot.Dart, _=>style };
+        // Where a shot of the given speed from 'from' meets the ship if it keeps its current velocity (two refinements),
+        // looking ahead at most LeadSeconds and LeadDistance.
+        public Vector3 LeadPoint(Vector3 from,float speed)
+        {
+            var velocity=Motion.Velocity; var aim=Motor.Position;
+            if(speed<=1e-4f||velocity.sqrMagnitude<1e-6f) return aim;
+            for(int n=0;n<2;n++)
+            {
+                float t=Mathf.Min(Settings.LeadSeconds,Vector3.Distance(from,aim)/speed);
+                aim=Motor.Position+Vector3.ClampMagnitude(velocity*t,Settings.LeadDistance);
+            }
+            return aim;
+        }
+        // A homing enemy shot bends toward the ship for its first HomingShotSeconds, slowly enough to be dodged.
+        void SteerHostile(ref FleetBullet b,float dt)
+        {
+            if(b.Age>=Settings.HomingShotSeconds) return;
+            float speed=b.Velocity.magnitude; var want=Motor.Position-b.Position;
+            if(speed<1e-4f||want.sqrMagnitude<1e-8f) return;
+            // Once it has passed the ship it stops turning instead of circling back.
+            if(Vector3.Dot(want,b.Velocity)<=0) { b.Age=Settings.HomingShotSeconds; return; }
+            b.Velocity=Vector3.RotateTowards(b.Velocity/speed,want.normalized,Settings.HomingShotTurnRate*Mathf.Deg2Rad*dt,0)*speed;
+        }
         bool NewPattern(FleetEnemy e,HandFleetPattern p)
         {
             int count=e.Family==EnemyFamily.Grenadier?6:e.Family==EnemyFamily.Battleship?7:e.Family==EnemyFamily.Shutter?3:1;
             if(FreeSlots(true)<count)return false;
-            var aim=Motor.Position;var forward=(aim-e.Position).normalized;
-            var right=Vector3.Cross(forward,Vector3.up).normalized;if(right.sqrMagnitude<.1f)right=Vector3.right;
+            var aim=Motor.Position;
             float reaction=e.Family==EnemyFamily.Sniper?1:e.Family==EnemyFamily.Frigate||e.Family==EnemyFamily.Battleship?1.5f:3;
-            float speed=Vector3.Distance(e.Position,aim)/reaction;
+            float speed=Vector3.Distance(e.Position,aim)/reaction*ShotSpeed(e.Variant);
+            if(e.Variant==EnemyVariant.Lead) aim=LeadPoint(e.Position,speed);
+            var forward=(aim-e.Position).normalized;
+            var right=Vector3.Cross(forward,Vector3.up).normalized;if(right.sqrMagnitude<.1f)right=Vector3.right;
             for(int n=0;n<count;n++)
             {
                 var target=aim;
@@ -176,7 +212,7 @@ namespace HandFleet
                 else if(count>1)target+=right*((n-(count-1)*.5f)*.16f);
                 var origin=e.Family==EnemyFamily.Battleship?e.Position+right*((n-3)*.048f):e.Position;
                 var direction=e.Family==EnemyFamily.Battleship?forward:(target-e.Position).normalized;
-                Emit(true,e.Id,origin,direction*speed,p.Radius,1,false,FleetOrdnance.Style(e));
+                Emit(true,e.Id,origin,direction*speed,p.Radius*ShotSize(e.Variant),1,false,ShotStyle(e.Variant,FleetOrdnance.Style(e)),e.Variant==EnemyVariant.Homing);
             }
             Cue(FleetCue.EnemyShot,e.Position,e.Id,family:e.Family);return true;
         }

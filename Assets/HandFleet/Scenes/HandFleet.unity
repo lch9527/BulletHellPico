@@ -245,17 +245,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4011e3bf1fe261845a2639079a380efb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HandFleet.Integration::HandFleet.Integration.HandFleetEntry
+  FlightDeckPrefab: {fileID: 241980706379037309, guid: f76afe7b60f86df4dbfac0163b2082de, type: 3}
   Settings: {fileID: 11400000, guid: 245334c2da67449689133b097c49930f, type: 2}
   Mission: {fileID: 11400000, guid: 876914eeb5684c83bc89c5409d4b3e00, type: 2}
-  Art: {fileID: 11400000, guid: 49f6a71780f5ced46a34123dde81f0e5, type: 2}
-  PlayerPrefab: {fileID: 7537408359625251414, guid: 1fba72c6f6ffb6947b6fb22bac9a12af, type: 3}
+  Art: {fileID: 11400000, guid: c9e1c93e5f07c9d46a44f2e844f93691, type: 2}
+  StandalonePlayer: {fileID: 7537408359625251414, guid: 1fba72c6f6ffb6947b6fb22bac9a12af, type: 3}
   Ivory: {fileID: 2100000, guid: 6f12b415ed572c148bdfc0d55becc01d, type: 2}
   Graphite: {fileID: 2100000, guid: b26edfda6d7bc074a83e13d26d0fbad6, type: 2}
   Cyan: {fileID: 2100000, guid: b7a327146a6602b40a3dcc8b17c220f4, type: 2}
   Amber: {fileID: 2100000, guid: 66af81c0ff49a734d89acf78e732e02a, type: 2}
   Lime: {fileID: 2100000, guid: c0aef4cbd7f7f1b47a2f0fd518998407, type: 2}
   Pink: {fileID: 2100000, guid: dca8629ea315b6d448579cc0a4c942c6, type: 2}
-  FlightDeckPrefab: {fileID: 241980706379037309, guid: f76afe7b60f86df4dbfac0163b2082de, type: 3}
   PanelMaterial: {fileID: 2100000, guid: c5dfdd32dc725204fb201e0da7587e9d, type: 2}
   EngineTrail: {fileID: 2100000, guid: 47c0fe90ec734ae4f9af04e0b28b2c77, type: 2}
 --- !u!4 &1490414310

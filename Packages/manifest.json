@@ -10,7 +10,7 @@
     "com.unity.ugui": "2.0.0",
     "com.unity.xr.management": "4.5.3",
     "com.unity.xr.openxr": "1.17.0",
-    "com.unity.xr.openxr.picoxr": "file:../../PICO XR SDK",
+    "com.unity.xr.openxr.picoxr": "https://github.com/Pico-Developer/PICO-Unity-OpenXR-SDK.git#3aa3e62bff41df618529eeb60ff02c29a515dafe",
     "com.unity.modules.androidjni": "1.0.0",
     "com.unity.modules.animation": "1.0.0",
     "com.unity.modules.audio": "1.0.0",

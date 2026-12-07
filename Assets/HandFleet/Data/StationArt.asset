@@ -1,0 +1,330 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adf6d718fa6b1dc48a9840e932428e0e, type: 3}
+  m_Name: StationArt
+  m_EditorClassIdentifier: HandFleet.Runtime::HandFleet.FleetArtAssets
+  Kestrel: {fileID: 723679029600013946, guid: f1a85af010e6fa34da4d69cc54ecb24f, type: 3}
+  Arena: {fileID: 6573123255951743943, guid: 3963c7942d3dbe146821a136d3ed6ca9, type: 3}
+  KestrelOffset: {x: 0, y: 0, z: 0}
+  Station: {fileID: 808224339490083041, guid: c4dbd058eab65e84dba7ed49a18eb63f, type: 3}
+  Deck: {fileID: 6259318524045718151, guid: 9adfe8ea082f6564e86be90eca63c42d, type: 3}
+  Sky: {fileID: 2100000, guid: 07ea2499fe71b9b429dc8a608f44f3b0, type: 2}
+  SkyYaw: 0
+  SunDirection: {x: -0.695, y: 0.53, z: 0.486}
+  Enemies:
+  - {fileID: 3087245652899645134, guid: 856a423e28be31041962fdd9765f9928, type: 3}
+  - {fileID: 8411181542327171839, guid: 942bb11eee07a1a4ab09da4f77322c81, type: 3}
+  - {fileID: 2143660088029596496, guid: f1124d2313ac4354a83bfe87b136290b, type: 3}
+  - {fileID: 393392541077102817, guid: a19ecff8141f488409f1a93bbb457950, type: 3}
+  - {fileID: 9182646176748979465, guid: d8337ac7295040340859c427b51c3550, type: 3}
+  - {fileID: 331091119401061354, guid: cc57176a7770cf0449bcc0cd0f436833, type: 3}
+  - {fileID: 4286066744651037958, guid: 7fed02a8350aaee45a739cab4f9b9f69, type: 3}
+  - {fileID: 8857479320008587664, guid: c74a38a3494e6cc4eb9c8bbce6214fd2, type: 3}
+  - {fileID: 1981909398370533066, guid: b99fdb509099d4c41ba4cd307dd98a66, type: 3}
+  - {fileID: 6456936501772620241, guid: a1b2325f83e17be439b3b2de78cb2124, type: 3}
+  - {fileID: 1565727114079545867, guid: d9c9cebffff0bd94d98790959c51d56e, type: 3}
+  - {fileID: 4480744405259899724, guid: 3502fb2d9fcfbeb46b4078f339418f10, type: 3}
+  - {fileID: 7878312706382038742, guid: 303e4029a5d966644b6fc9b7863ae14c, type: 3}
+  - {fileID: 4518045417286995615, guid: c06e644528d62704ba01fff79f60ccce, type: 3}
+  - {fileID: 3489293497235744143, guid: 49f7d3c0e98ce2145a720f41f758cab0, type: 3}
+  - {fileID: 1762011127306937140, guid: 6dd21b6c89daa6347b8b1395335b63f3, type: 3}
+  - {fileID: 9148558903682510820, guid: 91f29593e06d0f04ab7eef0a08f5aeb4, type: 3}
+  - {fileID: 7208718006818318112, guid: 28018c2b2bc04f74abc3ef442cdb6931, type: 3}
+  - {fileID: 2823431664018031378, guid: 6cb5943a776cbd842830e047be6fc38e, type: 3}
+  - {fileID: 5169575673768881160, guid: 7aeee79d742dc4344babb780baaeda7e, type: 3}
+  Sounds:
+  - {fileID: 8300000, guid: 4fb0f05a4c1905e448d4ba85cb7aeb70, type: 3}
+  - {fileID: 8300000, guid: d5c9a86577825640805829874608e03c, type: 3}
+  - {fileID: 8300000, guid: 4e8caa8001bb58c3900d61f9b2e62586, type: 3}
+  - {fileID: 8300000, guid: 8060c00c6935528eb3fa4a275691dbeb, type: 3}
+  - {fileID: 8300000, guid: 607471cbe0bd56518e586b991d1f8d3f, type: 3}
+  - {fileID: 8300000, guid: fa38c67af8ff5841b718fbf0c7ed96d3, type: 3}
+  - {fileID: 8300000, guid: 5b4f5fa7dc625fcbae796aab993fec14, type: 3}
+  - {fileID: 8300000, guid: e2e0827c4d3d1924ca9bd9512b47fe88, type: 3}
+  - {fileID: 8300000, guid: a06d0101468122d44b3f01751b466c28, type: 3}
+  - {fileID: 8300000, guid: 76dae85e6b27c454c8dccb0cda3525a9, type: 3}
+  - {fileID: 8300000, guid: 8d31ae7fc4af4bc4c9577827f063d736, type: 3}
+  - {fileID: 8300000, guid: 4168b1852bda41649bd3092a4b1c9b4f, type: 3}
+  - {fileID: 8300000, guid: 3accda807466fcd46b25f50fa498e832, type: 3}
+  - {fileID: 8300000, guid: d48ab5fb9e9bc9344872e7031f5c4e5b, type: 3}
+  - {fileID: 8300000, guid: 38b2f2bf7e6b2b94b8cb9ff6f1373196, type: 3}
+  - {fileID: 8300000, guid: bf13dbe043a402243a50f9ca151f7e4b, type: 3}
+  - {fileID: 8300000, guid: f66ed051e2085b9099ab17e178d1ae0c, type: 3}
+  - {fileID: 8300000, guid: a3da84f22c8f2da449e93a74e6f95057, type: 3}
+  - {fileID: 8300000, guid: a2d918c1b7de08d46a7aaf086a307eb9, type: 3}
+  - {fileID: 8300000, guid: e2e0827c4d3d1924ca9bd9512b47fe88, type: 3}
+  - {fileID: 8300000, guid: 342cbdbb52d759e68d75bcdead5fdfbb, type: 3}
+  - {fileID: 8300000, guid: 9afed7329d4d547fbb8201e21b05037d, type: 3}
+  - {fileID: 8300000, guid: 66bebaeb76b255189beb22253bfd9a84, type: 3}
+  Ambience: {fileID: 8300000, guid: 3e7495bff4bed8f4ea9ff23f2acbea6a, type: 3}
+  JetEngineLoop: {fileID: 8300000, guid: 077597cdd5165cefb1d69960cc079415, type: 3}
+  FollowerEngineLoop: {fileID: 8300000, guid: 8f314ea14a185bcda1cfd01aafa63fa2, type: 3}
+  HeavyEngineLoop: {fileID: 8300000, guid: 4067d2b67492547d8a3a24c3a857bd31, type: 3}
+  EnemyWeapons:
+  - Family: 0
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 7e3031fbedff511ba4617474b26d5a72, type: 3}
+    FirePitch: 1.03
+  - Family: 1
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: d37d4383124d503d8d0814924eece493, type: 3}
+    FirePitch: 1
+  - Family: 2
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 5b1ba74853e85844beedc9a75cffc039, type: 3}
+    FirePitch: 1.2
+  - Family: 3
+    Charge: {fileID: 8300000, guid: 00b33bb7f6a9598bb73d533607909d7a, type: 3}
+    Fire: {fileID: 8300000, guid: 226bb03b77f053ad93661a8f18a4ce76, type: 3}
+    FirePitch: 0.96
+  - Family: 4
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: c2e460f300b453609be35fc879614999, type: 3}
+    FirePitch: 1
+  - Family: 5
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 5a8d44cf4ac4552c850269e2a5c8b82d, type: 3}
+    FirePitch: 0.91
+  - Family: 7
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 49679943e38b52f1a0f0a8c01003d559, type: 3}
+    FirePitch: 1
+  - Family: 8
+    Charge: {fileID: 8300000, guid: 00b33bb7f6a9598bb73d533607909d7a, type: 3}
+    Fire: {fileID: 8300000, guid: 818ccedf06f559f19044737fede92557, type: 3}
+    FirePitch: 1
+  - Family: 9
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: cae4435aa2cb5aa390b2e19bbb955029, type: 3}
+    FirePitch: 1
+  - Family: 10
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 5a8d44cf4ac4552c850269e2a5c8b82d, type: 3}
+    FirePitch: 1.03
+  - Family: 13
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: b77e950b5f62575097a3c0bc59b85645, type: 3}
+    FirePitch: 1.12
+  - Family: 14
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 3e1cc8cc56b856f8871efe8e1fdd388e, type: 3}
+    FirePitch: 1
+  - Family: 15
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 5b1ba74853e85844beedc9a75cffc039, type: 3}
+    FirePitch: 0.89
+  - Family: 16
+    Charge: {fileID: 8300000, guid: 43a3fb839ab49364daff2b7af419d0fe, type: 3}
+    Fire: {fileID: 8300000, guid: 7b7fa486ae76f94409b14bd8239a5926, type: 3}
+    FirePitch: 0
+  - Family: 18
+    Charge: {fileID: 0}
+    Fire: {fileID: 8300000, guid: 508d7aeb07094434eada160e33936439, type: 3}
+    FirePitch: 0
+  Debris:
+  - {fileID: 919132149155446097, guid: 16dd86ecb48584447a6f857399ed5a8f, type: 3}
+  - {fileID: 919132149155446097, guid: 4b81447b3b0c8174ebe090ea2ff38522, type: 3}
+  - {fileID: 919132149155446097, guid: e736c51e6804d964f8f7b365ff4223b1, type: 3}
+  - {fileID: 919132149155446097, guid: 9bedb9e305aa7514ab1d8afb38f88bc4, type: 3}
+  - {fileID: 919132149155446097, guid: 55eadc75290a1264ca529e361c9494f5, type: 3}
+  Sectors:
+  - Name: Station approach
+    Sky: {fileID: 0}
+    SunDirection: {x: -0.695, y: 0.53, z: 0.486}
+    Light: {r: 1, g: 1, b: 1, a: 1}
+    Intensity: 1
+    Ambient: {r: 0, g: 0, b: 0, a: 0}
+    Props: []
+  - Name: High orbit
+    Sky: {fileID: 8900000, guid: ee7534d6e92467e4aa43889e622279a0, type: 3}
+    SunDirection: {x: -0.87207705, y: 0.15643448, z: 0.46369165}
+    Light: {r: 1, g: 0.8392157, b: 0.65882355, a: 1}
+    Intensity: 1.15
+    Ambient: {r: 0.13333334, g: 0.21960784, b: 0.2901961, a: 1}
+    Props:
+    - {fileID: 2786880119076623415, guid: b481575879a5b2b4fb3f28ae690cea5a, type: 3}
+    - {fileID: 1181590776303291911, guid: 9a3b87714c5a662429b203a803121cf1, type: 3}
+    - {fileID: 2786880119076623415, guid: b481575879a5b2b4fb3f28ae690cea5a, type: 3}
+    - {fileID: 7930359666192109337, guid: 8faf02c1891f9fc43a6511fa0a7d23f7, type: 3}
+  - Name: Lunar belt
+    Sky: {fileID: 8900000, guid: fc649a6c4a0a1ac4db93a52fda25be87, type: 3}
+    SunDirection: {x: 0.7009032, y: 0.22495104, z: 0.6768544}
+    Light: {r: 1, g: 0.94509804, b: 0.87058824, a: 1}
+    Intensity: 1.3
+    Ambient: {r: 0.14901961, g: 0.16470589, b: 0.2, a: 1}
+    Props:
+    - {fileID: 7930359666192109337, guid: 8faf02c1891f9fc43a6511fa0a7d23f7, type: 3}
+    - {fileID: 1459603675443369131, guid: feccdc5a934db7541b508b250fdd822a, type: 3}
+    - {fileID: 719265486131916924, guid: 8ce86def3b83fe94bbe9ccc3eaaf2c83, type: 3}
+    - {fileID: 5551469297186766750, guid: 9237c2505ccc8b44280f5111e956e3d9, type: 3}
+  - Name: The rift
+    Sky: {fileID: 8900000, guid: 16e41a713f2d0654a9cd4788708eb21e, type: 3}
+    SunDirection: {x: 0.63022256, y: 0.6691306, z: 0.39380676}
+    Light: {r: 0.8627451, g: 0.84705883, b: 1, a: 1}
+    Intensity: 0.85
+    Ambient: {r: 0.16470589, g: 0.09411765, b: 0.21960784, a: 1}
+    Props:
+    - {fileID: 1181590776303291911, guid: 9a3b87714c5a662429b203a803121cf1, type: 3}
+    - {fileID: 719265486131916924, guid: 8ce86def3b83fe94bbe9ccc3eaaf2c83, type: 3}
+    - {fileID: 1181590776303291911, guid: 9a3b87714c5a662429b203a803121cf1, type: 3}
+    - {fileID: 5551469297186766750, guid: 9237c2505ccc8b44280f5111e956e3d9, type: 3}
+  BossHull: {fileID: 5551367801001304679, guid: 37ffa8d4eba1ad248acb6afdf40bd5a1, type: 3}
+  UpgradeCard: {fileID: 3628463649827764973, guid: 73e9066b2a1c1e94fae839688914feb7, type: 3}
+  CueSounds:
+  - Cue: 3
+    Clips:
+    - {fileID: 8300000, guid: 23a66361d250a324096d6725326787b8, type: 3}
+    - {fileID: 8300000, guid: 40213665e1b7f374ea2a24bdcd1c5c80, type: 3}
+    - {fileID: 8300000, guid: 915c650498287c14ca8257a53d0663a8, type: 3}
+    - {fileID: 8300000, guid: 88d87aa51929c934e87374ade191ddd2, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.5
+    Pitch: 1
+    PitchJitter: 0.04
+    VolumeJitter: 0.1
+    MinGap: 0.09
+  - Cue: 32
+    Clips:
+    - {fileID: 8300000, guid: 699fe4e4661d1484bbc4fbc985198826, type: 3}
+    - {fileID: 8300000, guid: e579fff82c3469441bb16e810d95a954, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.55
+    Pitch: 1
+    PitchJitter: 0.05
+    VolumeJitter: 0.08
+    MinGap: 0.12
+  - Cue: 25
+    Clips:
+    - {fileID: 8300000, guid: dda86ee24962a884d95418b652443bf0, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 1
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 0.5
+  - Cue: 26
+    Clips:
+    - {fileID: 8300000, guid: f6c78c4305bf19b4a9f853cc745c4e51, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.7
+    Pitch: 1
+    PitchJitter: 0.05
+    VolumeJitter: 0
+    MinGap: 0.2
+  - Cue: 24
+    Clips:
+    - {fileID: 8300000, guid: fa8709b5b52890c4a94c95064dbf3be4, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.85
+    Pitch: 1
+    PitchJitter: 0.02
+    VolumeJitter: 0
+    MinGap: 0.3
+  - Cue: 30
+    Clips:
+    - {fileID: 8300000, guid: 2a6b169cdc86d7944bfca6197be4aca7, type: 3}
+    - {fileID: 8300000, guid: f1cd9cd723c8fe64d87a8798531cdb4d, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.4
+    Pitch: 1
+    PitchJitter: 0.06
+    VolumeJitter: 0.1
+    MinGap: 0.06
+  - Cue: 28
+    Clips:
+    - {fileID: 8300000, guid: 85e9f4c254bbfba43a400d223fcfcc3b, type: 3}
+    - {fileID: 8300000, guid: 2266b2a0e58a861489715015da9af832, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.6
+    Pitch: 1
+    PitchJitter: 0.08
+    VolumeJitter: 0.1
+    MinGap: 0.05
+  - Cue: 31
+    Clips:
+    - {fileID: 8300000, guid: 4e1c54cbfe593324cb65be321e295406, type: 3}
+    - {fileID: 8300000, guid: df6ee73e471c1c0479ea74e8afc60825, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.9
+    Pitch: 1
+    PitchJitter: 0.06
+    VolumeJitter: 0.05
+    MinGap: 0.1
+  - Cue: 29
+    Clips:
+    - {fileID: 8300000, guid: 25f6c501c117d834a8a4c45f80f7f06a, type: 3}
+    Heavy: {fileID: 8300000, guid: 43da5601b0c023240a5c123f21496e52, type: 3}
+    Volume: 1
+    Pitch: 1
+    PitchJitter: 0.05
+    VolumeJitter: 0
+    MinGap: 0.1
+  - Cue: 17
+    Clips:
+    - {fileID: 8300000, guid: e44144cd055b84b4f84b86d38d846321, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 1
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 0.3
+  - Cue: 27
+    Clips:
+    - {fileID: 8300000, guid: 2cba5cfa468a0ff498de178e52f82e17, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.85
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 1
+  - Cue: 33
+    Clips:
+    - {fileID: 8300000, guid: b8801ee95d0f8ab44b30634a005060c8, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.8
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 1
+  - Cue: 34
+    Clips:
+    - {fileID: 8300000, guid: 64de910845381884eb0d7947ffa15c1e, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.8
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 0.3
+  - Cue: 35
+    Clips:
+    - {fileID: 8300000, guid: 500a0727a4bd8ef4baed658ec83e910f, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.85
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 0.3
+  - Cue: 36
+    Clips:
+    - {fileID: 8300000, guid: cfa458cbb765f404f9427889f7d012cb, type: 3}
+    Heavy: {fileID: 0}
+    Volume: 0.7
+    Pitch: 1
+    PitchJitter: 0
+    VolumeJitter: 0
+    MinGap: 1
+  BeamLoop: {fileID: 8300000, guid: 6091eaf580a2651448fd8c688f99cb4b, type: 3}
+  RadioOpen: {fileID: 8300000, guid: 4889a64185b6cf84ba06c94219411b0a, type: 3}
+  RadioClose: {fileID: 8300000, guid: b7aad3e713ff305419615d3616436465, type: 3}
+  CardHover: {fileID: 8300000, guid: f1b55ff4c36077d4a96b920d7f3b368a, type: 3}
+  LowShield: {fileID: 8300000, guid: beee2757b865dda4a8b97da668abcec2, type: 3}
+  WarpArrive: {fileID: 8300000, guid: cc4d20eb7149fa146a705175c3333ea9, type: 3}
